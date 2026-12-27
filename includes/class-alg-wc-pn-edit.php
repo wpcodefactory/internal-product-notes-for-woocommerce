@@ -71,6 +71,7 @@ if ( ! class_exists( 'Alg_WC_PN_Edit' ) ) :
 						__( 'Note', 'product-notes-for-woocommerce' )
 					);
 					$note_id = 0;
+					$note    = array();
 					$value   = '';
 					$desc    = '';
 					if (
@@ -89,7 +90,7 @@ if ( ! class_exists( 'Alg_WC_PN_Edit' ) ) :
 								''
 							);
 							$author_name    = ( isset( $note['author'] ) ? get_userdata( $note['author'] ) : '' );
-							$author_name    = ( '' !== $author_name ? $author_name->user_login : '' );
+							$author_name    = ( ! empty( $author_name ) ? $author_name->user_login : '' );
 							if ( '' !== $formatted_time && '' !== $author_name ) {
 								$desc = sprintf(
 									/* Translators: %1$s: Author name, %2$s: Formatted time. */
@@ -129,6 +130,10 @@ if ( ! class_exists( 'Alg_WC_PN_Edit' ) ) :
 						echo '<span class="description">' . wp_kses_post( $desc ) . '</span>';
 						echo '</p>';
 					}
+					$fields = $this->get_note_fields( $private_or_public, "variable{$key}_extra[{$loop}][{$note_id}]", $note );
+					if ( '' !== $fields ) {
+						echo '<p class="form-row form-row-full">' . wp_kses( $fields, $this->get_allowed_html() ) . '</p>';
+					}
 				}
 			}
 		}
@@ -151,10 +156,47 @@ if ( ! class_exists( 'Alg_WC_PN_Edit' ) ) :
 							array( alg_wc_pn()->core, 'sanitize_note' ),
 							wp_unslash( $_POST[ 'variable' . $key ][ $i ] ) // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
 						);
-						alg_wc_pn()->core->set_product_notes( $notes, $private_or_public, $variation_id );
+						alg_wc_pn()->core->set_product_notes(
+							$notes,
+							$private_or_public,
+							$variation_id,
+							array(),
+							$this->get_posted_note_extra( $private_or_public, ( wp_unslash( $_POST[ 'variable' . $key . '_extra' ][ $i ] ?? array() ) ) ) // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+						);
 					}
 				}
 			}
+		}
+
+		/**
+		 * Get more fields for a note.
+		 *
+		 * @version 3.3.0
+		 * @since   3.3.0
+		 *
+		 * @param string $private_or_public Private or public.
+		 * @param string $name              Field name; every field adds its own key in square brackets.
+		 * @param array  $note              Note.
+		 *
+		 * @return string
+		 */
+		public function get_note_fields( $private_or_public, $name, $note = array() ) {
+			return (string) apply_filters( 'alg_wc_pn_note_fields', '', $private_or_public, $name, $note );
+		}
+
+		/**
+		 * Get posted values of the fields from `get_note_fields()`.
+		 *
+		 * @version 3.3.0
+		 * @since   3.3.0
+		 *
+		 * @param string $private_or_public Private or public.
+		 * @param mixed  $posted            Posted values (unslashed).
+		 *
+		 * @return array
+		 */
+		public function get_posted_note_extra( $private_or_public, $posted ) {
+			return (array) apply_filters( 'alg_wc_pn_posted_note_extra', array(), $private_or_public, (array) $posted );
 		}
 
 		/**
@@ -196,6 +238,8 @@ if ( ! class_exists( 'Alg_WC_PN_Edit' ) ) :
 					'delete_text'          => __( 'Delete', 'product-notes-for-woocommerce' ),
 					'private_is_wp_editor' => $private_is_wp_editor,
 					'public_is_wp_editor'  => $public_is_wp_editor,
+					'private_fields'       => $this->get_note_fields( 'private', alg_wc_pn()->get_id( 'private' ) . '_extra[%num%]' ),
+					'public_fields'        => $this->get_note_fields( 'public', alg_wc_pn()->get_id( 'public' ) . '_extra[%num%]' ),
 				)
 			);
 
@@ -311,10 +355,13 @@ if ( ! class_exists( 'Alg_WC_PN_Edit' ) ) :
 					'</textarea>';
 				}
 
+				$fields = $this->get_note_fields( $private_or_public, $id . '_extra[' . $note_id . ']', $note );
+
 				$html .= (
 					'<hr>' .
 					$editor .
 					'<br>' .
+					( '' !== $fields ? $fields . '<br>' : '' ) .
 					'<input
 						type="checkbox"
 						name="' . $id . '_del[' . $note_id . ']"
@@ -338,6 +385,14 @@ if ( ! class_exists( 'Alg_WC_PN_Edit' ) ) :
 					'</small></em>';
 				}
 			}
+
+			echo '<p class="description">' .
+				(
+					'private' === $private_or_public ?
+					esc_html__( 'Only your staff can read these notes.', 'product-notes-for-woocommerce' ) :
+					esc_html__( 'Your customers can read these notes.', 'product-notes-for-woocommerce' )
+				) .
+			'</p>';
 
 			echo (
 				'<p>' .
@@ -424,6 +479,18 @@ if ( ! class_exists( 'Alg_WC_PN_Edit' ) ) :
 				$allowed_html
 			);
 
+			$allowed_html['select'] = array(
+				'id'         => true,
+				'name'       => true,
+				'class'      => true,
+				'style'      => true,
+				'aria-label' => true,
+			);
+			$allowed_html['option'] = array(
+				'value'    => true,
+				'selected' => true,
+			);
+
 			$allowed_html['button']['aria-pressed']   = true;
 			$allowed_html['textarea']['autocomplete'] = true;
 
@@ -469,6 +536,14 @@ if ( ! class_exists( 'Alg_WC_PN_Edit' ) ) :
 				return;
 			}
 
+			// Other plugins can save more products in the same request, e.g., to sync them. The posted notes belong to one product only.
+			if ( ! isset( $_POST['post_ID'] ) || absint( $_POST['post_ID'] ) !== absint( $product_id ) ) {
+				return;
+			}
+
+			// WPML: notes are read from the product in the default language, so they are saved there too.
+			$notes_product_id = alg_wc_pn()->core->get_default_language_id( $product_id );
+
 			foreach ( alg_wc_pn_get_enabled_sections() as $private_or_public ) {
 				$id = alg_wc_pn()->get_id( $private_or_public );
 				if (
@@ -490,8 +565,9 @@ if ( ! class_exists( 'Alg_WC_PN_Edit' ) ) :
 					alg_wc_pn()->core->set_product_notes(
 						$notes,
 						$private_or_public,
-						$product_id,
-						$del
+						$notes_product_id,
+						$del,
+						$this->get_posted_note_extra( $private_or_public, wp_unslash( $_POST[ $id . '_extra' ] ?? array() ) ) // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
 					);
 				}
 				if ( 'yes' === get_option( "alg_wc_pn_{$private_or_public}_product_tab_title_per_product", 'no' ) ) {

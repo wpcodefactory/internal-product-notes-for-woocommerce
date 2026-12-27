@@ -58,12 +58,22 @@ if ( ! class_exists( 'Alg_WC_PN_Tools' ) ) :
 
 					global $wpdb;
 					$meta_key = '_' . alg_wc_pn()->get_id( $private_or_public );
+					$post_ids = $wpdb->get_col( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+						$wpdb->prepare(
+							"SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = %s",
+							$meta_key
+						)
+					);
 					$deleted  = $wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 						$wpdb->prepare(
 							"DELETE FROM {$wpdb->postmeta} WHERE meta_key = %s",
 							$meta_key
 						)
 					);
+
+					foreach ( $post_ids as $post_id ) {
+						wp_cache_delete( $post_id, 'post_meta' );
+					}
 
 					$this->notice_data = array( 'deleted' => $deleted );
 					add_action( 'admin_notices', array( $this, 'admin_notices_delete_all_notes' ), PHP_INT_MAX );
@@ -81,7 +91,7 @@ if ( ! class_exists( 'Alg_WC_PN_Tools' ) ) :
 			echo '<div class="notice notice-success is-dismissible"><p><strong>' .
 				sprintf(
 					/* Translators: %d: Number of products. */
-					esc_html__( 'All notes have been deleted for %d product(s).', 'product-notes-for-woocommerce' ),
+					esc_html( _n( 'All notes have been deleted for %d product.', 'All notes have been deleted for %d products.', absint( $this->notice_data['deleted'] ), 'product-notes-for-woocommerce' ) ),
 					absint( $this->notice_data['deleted'] )
 				) .
 			'</strong></p></div>';

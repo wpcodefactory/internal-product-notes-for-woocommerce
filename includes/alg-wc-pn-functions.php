@@ -71,22 +71,24 @@ if ( ! function_exists( 'alg_wc_pn_get_product_notes' ) ) {
 	/**
 	 * Get product notes.
 	 *
-	 * @version 2.7.0
+	 * @version 3.3.0
 	 * @since   1.1.3
 	 *
 	 * @param string $private_or_public Private or public.
 	 * @param int    $product_id        Product ID.
 	 * @param array  $args              Arguments for formatting the notes.
+	 * @param string $context           Context: `display`, `cart` or `own`.
 	 *
 	 * @todo (dev) all notes for the **order**
 	 */
-	function alg_wc_pn_get_product_notes( $private_or_public, $product_id = 0, $args = array() ) {
+	function alg_wc_pn_get_product_notes( $private_or_public, $product_id = 0, $args = array(), $context = 'display' ) {
 		$notes = '';
 		if ( function_exists( 'alg_wc_pn' ) ) {
 			$notes = alg_wc_pn()->core->formatter->format_notes(
 				alg_wc_pn()->core->get_product_note_values(
 					$private_or_public,
-					$product_id
+					$product_id,
+					$context
 				),
 				$args
 			);
@@ -95,11 +97,78 @@ if ( ! function_exists( 'alg_wc_pn_get_product_notes' ) ) {
 	}
 }
 
+if ( ! function_exists( 'alg_wc_pn_get_default_labels' ) ) {
+	/**
+	 * Get default note labels.
+	 *
+	 * @version 3.3.0
+	 * @since   3.3.0
+	 *
+	 * @return array
+	 */
+	function alg_wc_pn_get_default_labels() {
+		return array(
+			'supplier' => array(
+				'name'  => __( 'Supplier', 'product-notes-for-woocommerce' ),
+				'color' => '#1d6fa5',
+			),
+			'shelf'    => array(
+				'name'  => __( 'Shelf', 'product-notes-for-woocommerce' ),
+				'color' => '#1f7a4d',
+			),
+			'packing'  => array(
+				'name'  => __( 'Packing', 'product-notes-for-woocommerce' ),
+				'color' => '#a85400',
+			),
+			'fragile'  => array(
+				'name'  => __( 'Fragile', 'product-notes-for-woocommerce' ),
+				'color' => '#b32d2e',
+			),
+		);
+	}
+}
+
+if ( ! function_exists( 'alg_wc_pn_get_default_pdf_types' ) ) {
+	/**
+	 * Get default document types for notes: private notes are for the packing slip, never for the customer's invoice.
+	 *
+	 * @version 3.3.0
+	 * @since   3.3.0
+	 *
+	 * @param string $private_or_public Private or public.
+	 *
+	 * @return array
+	 */
+	function alg_wc_pn_get_default_pdf_types( $private_or_public ) {
+		return ( 'private' === $private_or_public ? array( 'packing_slip' ) : array( 'packing_slip', 'invoice' ) );
+	}
+}
+
+if ( ! function_exists( 'alg_wc_pn_can_read_private_notes' ) ) {
+	/**
+	 * Check if the current user can read private notes, i.e., is an admin or a shop manager.
+	 *
+	 * @version 3.3.0
+	 * @since   3.3.0
+	 *
+	 * @return bool
+	 */
+	function alg_wc_pn_can_read_private_notes() {
+		return (bool) apply_filters(
+			'alg_wc_pn_do_display',
+			current_user_can( 'manage_woocommerce' ), // phpcs:ignore WordPress.WP.Capabilities.Unknown
+			'private'
+		);
+	}
+}
+
 if ( ! function_exists( 'alg_wc_product_notes_shortcode' ) ) {
 	/**
 	 * Product notes shortcode.
 	 *
-	 * @version 3.1.1
+	 * Private notes are for admins and shop managers only.
+	 *
+	 * @version 3.3.0
 	 * @since   1.1.3
 	 *
 	 * @param array $atts Shortcode attributes.
@@ -122,6 +191,10 @@ if ( ! function_exists( 'alg_wc_product_notes_shortcode' ) ) {
 			'alg_wc_product_notes_shortcode'
 		);
 
+		if ( 'private' === $atts['private_or_public'] && ! alg_wc_pn_can_read_private_notes() ) {
+			return '';
+		}
+
 		return wp_kses_post(
 			alg_wc_pn_get_product_notes(
 				$atts['private_or_public'],
@@ -133,6 +206,7 @@ if ( ! function_exists( 'alg_wc_product_notes_shortcode' ) ) {
 					'do_esc_html'    => filter_var( $atts['do_esc_html'], FILTER_VALIDATE_BOOLEAN ),
 					'do_wpautop'     => filter_var( $atts['do_wpautop'], FILTER_VALIDATE_BOOLEAN ),
 					'make_clickable' => filter_var( $atts['make_clickable'], FILTER_VALIDATE_BOOLEAN ),
+					'notes_type'     => $atts['private_or_public'],
 				)
 			)
 		);

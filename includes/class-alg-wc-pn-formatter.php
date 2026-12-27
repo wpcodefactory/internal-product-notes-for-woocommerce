@@ -88,6 +88,15 @@ if ( ! class_exists( 'Alg_WC_PN_Formatter' ) ) :
 						'glue'           => '<br>',
 						'content'        => '<div>%product_notes%</div>',
 					);
+				case 'wpf_pdf':
+					return array(
+						'do_esc_html'    => 'no',
+						'do_shortcode'   => 'no',
+						'do_wpautop'     => 'no',
+						'make_clickable' => 'no',
+						'glue'           => '<br>',
+						'content'        => '%product_notes%',
+					);
 				case 'product_tab':
 				case 'admin_orders':
 					return array(
@@ -155,9 +164,18 @@ if ( ! class_exists( 'Alg_WC_PN_Formatter' ) ) :
 		public function get_args( $private_or_public, $type ) {
 			$id      = ( 'product_tab' === $type ? "alg_wc_pn_{$private_or_public}_product_tab_options" : "alg_wc_pn_{$private_or_public}_{$type}_formatting_options" );
 			$options = array_merge( $this->get_default_args( $type ), get_option( $id, array() ) );
+
+			// Notes from the visual editor are HTML: escaping would show the tags as text. The output always goes through `wp_kses_post()`.
+			$is_html = (
+				in_array( $type, array( 'product_tab', 'products_column', 'admin_orders' ), true ) &&
+				'yes' === get_option( "alg_wc_pn_{$private_or_public}_wp_editor", 'no' ) &&
+				alg_wc_pn()->core->is_improved_display()
+			);
+
 			return array(
+				'notes_type'     => $private_or_public,
 				'do_shortcode'   => filter_var( $options['do_shortcode'], FILTER_VALIDATE_BOOLEAN ),
-				'do_esc_html'    => filter_var( $options['do_esc_html'], FILTER_VALIDATE_BOOLEAN ),
+				'do_esc_html'    => ( ! $is_html && filter_var( $options['do_esc_html'], FILTER_VALIDATE_BOOLEAN ) ),
 				'do_wpautop'     => filter_var( $options['do_wpautop'], FILTER_VALIDATE_BOOLEAN ),
 				'make_clickable' => filter_var( $options['make_clickable'], FILTER_VALIDATE_BOOLEAN ),
 				'glue'           => $options['glue'],
@@ -185,11 +203,13 @@ if ( ! class_exists( 'Alg_WC_PN_Formatter' ) ) :
 					'do_wpautop'     => true,
 					'make_clickable' => false,
 					'content'        => '%product_notes%',
+					'notes_type'     => '',
 				),
 				$args
 			);
 			$notes = ( $args['do_shortcode'] ? array_map( 'do_shortcode', $notes ) : $notes );
 			$notes = ( $args['do_esc_html'] ? array_map( 'esc_html', $notes ) : $notes );
+			$notes = apply_filters( 'alg_wc_pn_format_notes', $notes, $args );
 			$notes = implode( $args['glue'], $notes );
 			$notes = ( $args['make_clickable'] ? make_clickable( $notes ) : $notes );
 			$notes = ( $args['do_wpautop'] ? wpautop( $notes ) : $notes );

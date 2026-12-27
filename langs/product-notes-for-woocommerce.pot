@@ -3,13 +3,13 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Product Notes Tab & Private Admin Notes for WooCommerce 3.2.3\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/internal-product-notes-for-woocommerce\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/product-notes-for-woocommerce\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-23T12:29:20+00:00\n"
+"POT-Creation-Date: 2026-12-27T21:47:14+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: product-notes-for-woocommerce\n"
@@ -39,9 +39,25 @@ msgstr ""
 msgid "https://wpfactory.com"
 msgstr ""
 
+#: includes/alg-wc-pn-functions.php:112
+msgid "Supplier"
+msgstr ""
+
+#: includes/alg-wc-pn-functions.php:116
+msgid "Shelf"
+msgstr ""
+
+#: includes/alg-wc-pn-functions.php:120
+msgid "Packing"
+msgstr ""
+
+#: includes/alg-wc-pn-functions.php:124
+msgid "Fragile"
+msgstr ""
+
 #: includes/class-alg-wc-pn-core.php:86
+#: includes/class-alg-wc-pn-display-frontend.php:195
 #: includes/class-alg-wc-pn-edit.php:70
-#: includes/pro/class-alg-wc-pn-display-backend.php:197
 msgid "Private note"
 msgid_plural "Private notes"
 msgstr[0] ""
@@ -53,111 +69,84 @@ msgid_plural "Public notes"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-alg-wc-pn-display-frontend.php:386
-#: includes/class-alg-wc-pn-edit.php:369
+#: includes/class-alg-wc-pn-display-frontend.php:196
+#: includes/class-alg-wc-pn-edit.php:71
+msgid "Note"
+msgstr ""
+
+#: includes/class-alg-wc-pn-display-frontend.php:505
+#: includes/class-alg-wc-pn-edit.php:424
 #: includes/settings/class-alg-wc-pn-settings-section.php:229
 #: includes/settings/class-alg-wc-pn-settings-section.php:231
-#: includes/settings/class-alg-wc-pn-settings.php:44
+#: includes/settings/class-alg-wc-pn-settings.php:52
 msgid "Private notes"
 msgstr ""
 
-#: includes/class-alg-wc-pn-display-frontend.php:387
-#: includes/class-alg-wc-pn-edit.php:370
+#: includes/class-alg-wc-pn-display-frontend.php:506
+#: includes/class-alg-wc-pn-edit.php:425
 #: includes/settings/class-alg-wc-pn-settings-section.php:239
 msgid "Notes"
 msgstr ""
 
-#: includes/class-alg-wc-pn-edit.php:71
-#: includes/pro/class-alg-wc-pn-display-backend.php:199
-msgid "Note"
-msgstr ""
-
 #. Translators: %1$s: Author name, %2$s: Formatted time.
-#: includes/class-alg-wc-pn-edit.php:96
+#: includes/class-alg-wc-pn-edit.php:97
 #, php-format
 msgid "Last modified by %1$s on %2$s."
 msgstr ""
 
-#: includes/class-alg-wc-pn-edit.php:196
-#: includes/class-alg-wc-pn-edit.php:325
-#: includes/settings/class-alg-wc-pn-settings-section.php:796
-#: includes/settings/class-alg-wc-pn-settings-section.php:813
+#: includes/class-alg-wc-pn-edit.php:238
+#: includes/class-alg-wc-pn-edit.php:372
+#: includes/settings/class-alg-wc-pn-settings-section.php:817
+#: includes/settings/class-alg-wc-pn-settings-section.php:835
 msgid "Delete"
 msgstr ""
 
-#: includes/class-alg-wc-pn-edit.php:327
+#: includes/class-alg-wc-pn-edit.php:374
 msgid "Check the box and \"Update\" product to delete."
 msgstr ""
 
 #. Translators: %1$s: Author name, %2$s: Formatted time.
-#: includes/class-alg-wc-pn-edit.php:334
+#: includes/class-alg-wc-pn-edit.php:381
 #, php-format
 msgid "last modified by %1$s on %2$s"
 msgstr ""
 
-#: includes/class-alg-wc-pn-edit.php:349
+#: includes/class-alg-wc-pn-edit.php:392
+msgid "Only your staff can read these notes."
+msgstr ""
+
+#: includes/class-alg-wc-pn-edit.php:393
+msgid "Your customers can read these notes."
+msgstr ""
+
+#: includes/class-alg-wc-pn-edit.php:404
 msgid "Add new note"
 msgstr ""
 
-#: includes/class-alg-wc-pn-edit.php:379
+#: includes/class-alg-wc-pn-edit.php:434
 msgid "Tab title:"
 msgstr ""
 
 #. Translators: %d: Number of products.
-#: includes/class-alg-wc-pn-tools.php:84
+#: includes/class-alg-wc-pn-tools.php:94
 #, php-format
-msgid "All notes have been deleted for %d product(s)."
-msgstr ""
+msgid "All notes have been deleted for %d product."
+msgid_plural "All notes have been deleted for %d products."
+msgstr[0] ""
+msgstr[1] ""
 
-#: includes/class-alg-wc-pn.php:188
+#: includes/class-alg-wc-pn.php:198
 msgid "Settings"
 msgstr ""
 
-#: includes/class-alg-wc-pn.php:193
+#: includes/class-alg-wc-pn.php:203
 msgid "Go Pro"
 msgstr ""
 
-#: includes/class-alg-wc-pn.php:236
-#: includes/class-alg-wc-pn.php:237
-#: includes/settings/class-alg-wc-pn-settings.php:33
+#: includes/class-alg-wc-pn.php:246
+#: includes/class-alg-wc-pn.php:247
+#: includes/settings/class-alg-wc-pn-settings.php:41
 msgid "Product Notes"
-msgstr ""
-
-#: includes/pro/class-alg-wc-pn-compatibility.php:208
-#: includes/settings/class-alg-wc-pn-settings-section.php:233
-msgid "Private Product Note"
-msgstr ""
-
-#: includes/pro/class-alg-wc-pn-compatibility.php:209
-#: includes/settings/class-alg-wc-pn-settings-section.php:241
-msgid "Public Product Note"
-msgstr ""
-
-#: includes/pro/class-alg-wc-pn-compatibility.php:212
-#: includes/settings/class-alg-wc-pn-settings-section.php:756
-msgid "Enter some product notes..."
-msgstr ""
-
-#. translators: 1: number of orders processed, 2: number of notes added
-#: includes/pro/class-alg-wc-pn-display-backend.php:101
-#, php-format
-msgid "%1$d order(s) processed. %2$d note(s) added."
-msgstr ""
-
-#. translators: %d: number of notes deleted
-#: includes/pro/class-alg-wc-pn-display-backend.php:144
-#, php-format
-msgid "%d note(s) deleted."
-msgstr ""
-
-#: includes/pro/class-alg-wc-pn-quick-bulk-edit.php:85
-msgid "- No change -"
-msgstr ""
-
-#. translators: %s: product notes
-#: includes/pro/class-alg-wc-pn-search.php:195
-#, php-format
-msgid "note(s): %s"
 msgstr ""
 
 #: includes/settings/class-alg-wc-pn-settings-advanced.php:53
@@ -169,107 +158,215 @@ msgid "Advanced Options"
 msgstr ""
 
 #: includes/settings/class-alg-wc-pn-settings-advanced.php:97
-msgid "WPML"
+msgid "Improved display"
 msgstr ""
 
 #: includes/settings/class-alg-wc-pn-settings-advanced.php:98
-msgid "Use default language product ID"
+#: includes/settings/class-alg-wc-pn-settings-labels.php:80
+#: includes/settings/class-alg-wc-pn-settings-labels.php:104
+#: includes/settings/class-alg-wc-pn-settings-section.php:256
+#: includes/settings/class-alg-wc-pn-settings-section.php:274
+#: includes/settings/class-alg-wc-pn-settings-section.php:284
+#: includes/settings/class-alg-wc-pn-settings-section.php:304
+#: includes/settings/class-alg-wc-pn-settings-section.php:330
+#: includes/settings/class-alg-wc-pn-settings-section.php:354
+#: includes/settings/class-alg-wc-pn-settings-section.php:442
+#: includes/settings/class-alg-wc-pn-settings-section.php:449
+#: includes/settings/class-alg-wc-pn-settings-section.php:457
+#: includes/settings/class-alg-wc-pn-settings-section.php:471
+#: includes/settings/class-alg-wc-pn-settings-section.php:543
+#: includes/settings/class-alg-wc-pn-settings-section.php:552
+#: includes/settings/class-alg-wc-pn-settings-section.php:583
+#: includes/settings/class-alg-wc-pn-settings-section.php:597
+#: includes/settings/class-alg-wc-pn-settings-section.php:612
+#: includes/settings/class-alg-wc-pn-settings-section.php:630
+#: includes/settings/class-alg-wc-pn-settings-section.php:639
+#: includes/settings/class-alg-wc-pn-settings-section.php:657
+#: includes/settings/class-alg-wc-pn-settings-section.php:666
+#: includes/settings/class-alg-wc-pn-settings-section.php:684
+#: includes/settings/class-alg-wc-pn-settings-section.php:718
+#: includes/settings/class-alg-wc-pn-settings-section.php:748
+#: includes/settings/class-alg-wc-pn-settings-section.php:764
+msgid "Enable"
 msgstr ""
 
-#: includes/settings/class-alg-wc-pn-settings-advanced.php:111
+#: includes/settings/class-alg-wc-pn-settings-advanced.php:100
+msgid "Shows notes in the cart and checkout blocks, adds the note of the variable product to the note of the variation in the cart and at checkout, and shows notes from the visual editor with their formatting."
+msgstr ""
+
+#: includes/settings/class-alg-wc-pn-settings-advanced.php:101
+msgid "Customers can see the difference, so look at your store after you turn it on."
+msgstr ""
+
+#: includes/settings/class-alg-wc-pn-settings-advanced.php:108
+msgid "WPML"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pn-settings-advanced.php:109
+msgid "Use the notes of the product in the default language for all translations"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pn-settings-advanced.php:122
 msgid "Process shortcodes"
 msgstr ""
 
-#: includes/settings/class-alg-wc-pn-settings-advanced.php:112
-msgid "Escape HTML"
+#: includes/settings/class-alg-wc-pn-settings-advanced.php:123
+msgid "Show HTML tags as text"
 msgstr ""
 
-#: includes/settings/class-alg-wc-pn-settings-advanced.php:113
+#: includes/settings/class-alg-wc-pn-settings-advanced.php:124
 msgid "Replace line breaks"
 msgstr ""
 
-#: includes/settings/class-alg-wc-pn-settings-advanced.php:114
-msgid "Convert plaintext URI to HTML links"
+#: includes/settings/class-alg-wc-pn-settings-advanced.php:125
+msgid "Turn web addresses into links"
 msgstr ""
 
-#: includes/settings/class-alg-wc-pn-settings-advanced.php:115
-msgid "Notes glue"
+#: includes/settings/class-alg-wc-pn-settings-advanced.php:126
+msgid "Between notes"
 msgstr ""
 
-#: includes/settings/class-alg-wc-pn-settings-advanced.php:116
+#: includes/settings/class-alg-wc-pn-settings-advanced.php:127
 msgid "Content"
 msgstr ""
 
-#: includes/settings/class-alg-wc-pn-settings-advanced.php:119
-#: includes/settings/class-alg-wc-pn-settings-section.php:293
+#: includes/settings/class-alg-wc-pn-settings-advanced.php:130
+#: includes/settings/class-alg-wc-pn-settings-section.php:303
 msgid "Product tab"
 msgstr ""
 
-#: includes/settings/class-alg-wc-pn-settings-advanced.php:120
-#: includes/settings/class-alg-wc-pn-settings-section.php:319
+#: includes/settings/class-alg-wc-pn-settings-advanced.php:131
+#: includes/settings/class-alg-wc-pn-settings-section.php:329
 msgid "Product meta"
 msgstr ""
 
-#: includes/settings/class-alg-wc-pn-settings-advanced.php:121
+#: includes/settings/class-alg-wc-pn-settings-advanced.php:132
 #: includes/settings/class-alg-wc-pn-settings-section.php:104
 msgid "Single product page"
 msgstr ""
 
-#: includes/settings/class-alg-wc-pn-settings-advanced.php:122
+#: includes/settings/class-alg-wc-pn-settings-advanced.php:133
 #: includes/settings/class-alg-wc-pn-settings-section.php:105
 msgid "Shop pages"
 msgstr ""
 
-#: includes/settings/class-alg-wc-pn-settings-advanced.php:123
-#: includes/settings/class-alg-wc-pn-settings-section.php:422
+#: includes/settings/class-alg-wc-pn-settings-advanced.php:134
+#: includes/settings/class-alg-wc-pn-settings-section.php:432
 msgid "Variation description"
 msgstr ""
 
-#: includes/settings/class-alg-wc-pn-settings-advanced.php:124
-#: includes/settings/class-alg-wc-pn-settings-section.php:438
+#: includes/settings/class-alg-wc-pn-settings-advanced.php:135
+#: includes/settings/class-alg-wc-pn-settings-section.php:448
 msgid "Cart"
 msgstr ""
 
-#: includes/settings/class-alg-wc-pn-settings-advanced.php:125
+#: includes/settings/class-alg-wc-pn-settings-advanced.php:136
+#: includes/settings/class-alg-wc-pn-settings-section.php:456
+msgid "Checkout"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pn-settings-advanced.php:137
 #: includes/settings/class-alg-wc-pn-settings-section.php:542
 msgid "Admin products list column"
 msgstr ""
 
-#: includes/settings/class-alg-wc-pn-settings-advanced.php:126
+#: includes/settings/class-alg-wc-pn-settings-advanced.php:138
 #: includes/settings/class-alg-wc-pn-settings-section.php:551
 msgid "Admin orders"
 msgstr ""
 
-#: includes/settings/class-alg-wc-pn-settings-advanced.php:127
+#: includes/settings/class-alg-wc-pn-settings-advanced.php:139
 #: includes/settings/class-alg-wc-pn-settings-section.php:582
 msgid "Admin emails"
 msgstr ""
 
-#: includes/settings/class-alg-wc-pn-settings-advanced.php:128
+#: includes/settings/class-alg-wc-pn-settings-advanced.php:140
 #: includes/settings/class-alg-wc-pn-settings-section.php:596
 msgid "Customer emails"
 msgstr ""
 
-#: includes/settings/class-alg-wc-pn-settings-advanced.php:129
+#: includes/settings/class-alg-wc-pn-settings-advanced.php:141
 #: includes/settings/class-alg-wc-pn-settings-section.php:629
 msgid "Export"
 msgstr ""
 
-#: includes/settings/class-alg-wc-pn-settings-advanced.php:130
-#: includes/settings/class-alg-wc-pn-settings-section.php:685
-#: includes/settings/class-alg-wc-pn-settings-section.php:691
+#: includes/settings/class-alg-wc-pn-settings-advanced.php:142
+#: includes/settings/class-alg-wc-pn-settings-section.php:683
+msgid "PDF Invoices by WPFactory"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pn-settings-advanced.php:143
+#: includes/settings/class-alg-wc-pn-settings-section.php:717
+#: includes/settings/class-alg-wc-pn-settings-section.php:723
 msgid "WooCommerce PDF Invoices & Packing Slips"
 msgstr ""
 
 #. translators: %s: placeholder
-#: includes/settings/class-alg-wc-pn-settings-advanced.php:170
-#: includes/settings/class-alg-wc-pn-settings-section.php:383
+#: includes/settings/class-alg-wc-pn-settings-advanced.php:184
+#: includes/settings/class-alg-wc-pn-settings-section.php:393
 #, php-format
 msgid "Placeholder: %s"
 msgstr ""
 
-#: includes/settings/class-alg-wc-pn-settings-advanced.php:193
+#: includes/settings/class-alg-wc-pn-settings-advanced.php:207
 msgid "Formatting Options"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pn-settings-labels.php:57
+msgid "Labels and packing"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pn-settings-labels.php:73
+msgid "Labels"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pn-settings-labels.php:74
+msgid "Give a private note a label, so staff see what it is about. Staff see the label in products, orders, emails and PDF documents."
+msgstr ""
+
+#: includes/settings/class-alg-wc-pn-settings-labels.php:79
+msgid "Labels for private notes"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pn-settings-labels.php:86
+msgid "Your labels"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pn-settings-labels.php:87
+msgid "If you remove a label, its notes stay, without a label."
+msgstr ""
+
+#: includes/settings/class-alg-wc-pn-settings-labels.php:96
+#: includes/settings/class-alg-wc-pn-settings-labels.php:103
+msgid "Packing check"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pn-settings-labels.php:97
+msgid "Staff tick the private notes on the order page before they can change the order status."
+msgstr ""
+
+#: includes/settings/class-alg-wc-pn-settings-labels.php:98
+msgid "This is for changes in the WordPress admin. Payments, other plugins and mobile apps can still change the status."
+msgstr ""
+
+#: includes/settings/class-alg-wc-pn-settings-labels.php:110
+msgid "Order statuses"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pn-settings-labels.php:111
+msgid "Notes must be ticked before an order gets one of these statuses."
+msgstr ""
+
+#: includes/settings/class-alg-wc-pn-settings-labels.php:119
+msgid "Which notes"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pn-settings-labels.php:120
+msgid "Only notes with these labels must be ticked. Leave empty for all private notes."
+msgstr ""
+
+#: includes/settings/class-alg-wc-pn-settings-labels.php:126
+msgid "All private notes"
 msgstr ""
 
 #: includes/settings/class-alg-wc-pn-settings-section.php:118
@@ -412,7 +509,11 @@ msgid "Private Notes Options"
 msgstr ""
 
 #: includes/settings/class-alg-wc-pn-settings-section.php:230
-msgid "Private notes on frontend will be visible to admin and shop manager only."
+msgid "Only admins and shop managers see private notes in the store. Customers never see them."
+msgstr ""
+
+#: includes/settings/class-alg-wc-pn-settings-section.php:233
+msgid "Private Product Note"
 msgstr ""
 
 #: includes/settings/class-alg-wc-pn-settings-section.php:236
@@ -420,12 +521,16 @@ msgid "Public Notes Options"
 msgstr ""
 
 #: includes/settings/class-alg-wc-pn-settings-section.php:237
-#: includes/settings/class-alg-wc-pn-settings.php:49
+#: includes/settings/class-alg-wc-pn-settings.php:57
 msgid "Public notes"
 msgstr ""
 
-#: includes/settings/class-alg-wc-pn-settings-section.php:256
-msgid "Enable section"
+#: includes/settings/class-alg-wc-pn-settings-section.php:238
+msgid "Everybody can read public notes in the store."
+msgstr ""
+
+#: includes/settings/class-alg-wc-pn-settings-section.php:241
+msgid "Public Product Note"
 msgstr ""
 
 #: includes/settings/class-alg-wc-pn-settings-section.php:266
@@ -433,7 +538,7 @@ msgid "General Options"
 msgstr ""
 
 #: includes/settings/class-alg-wc-pn-settings-section.php:271
-#: includes/settings/class-alg-wc-pn-settings-section.php:429
+#: includes/settings/class-alg-wc-pn-settings-section.php:439
 msgid "Note per variation"
 msgstr ""
 
@@ -445,172 +550,157 @@ msgstr ""
 msgid "Note fields will be added to the \"Variations\" tab on admin product edit page, right after the standard \"Description\" fields."
 msgstr ""
 
-#: includes/settings/class-alg-wc-pn-settings-section.php:274
-#: includes/settings/class-alg-wc-pn-settings-section.php:294
-#: includes/settings/class-alg-wc-pn-settings-section.php:320
-#: includes/settings/class-alg-wc-pn-settings-section.php:344
-#: includes/settings/class-alg-wc-pn-settings-section.php:432
-#: includes/settings/class-alg-wc-pn-settings-section.php:439
-#: includes/settings/class-alg-wc-pn-settings-section.php:447
-#: includes/settings/class-alg-wc-pn-settings-section.php:461
-#: includes/settings/class-alg-wc-pn-settings-section.php:543
-#: includes/settings/class-alg-wc-pn-settings-section.php:552
-#: includes/settings/class-alg-wc-pn-settings-section.php:583
-#: includes/settings/class-alg-wc-pn-settings-section.php:597
-#: includes/settings/class-alg-wc-pn-settings-section.php:612
-#: includes/settings/class-alg-wc-pn-settings-section.php:630
-#: includes/settings/class-alg-wc-pn-settings-section.php:639
-#: includes/settings/class-alg-wc-pn-settings-section.php:648
-#: includes/settings/class-alg-wc-pn-settings-section.php:657
-#: includes/settings/class-alg-wc-pn-settings-section.php:686
-#: includes/settings/class-alg-wc-pn-settings-section.php:716
-#: includes/settings/class-alg-wc-pn-settings-section.php:732
-msgid "Enable"
+#: includes/settings/class-alg-wc-pn-settings-section.php:281
+msgid "Note per category"
 msgstr ""
 
-#: includes/settings/class-alg-wc-pn-settings-section.php:287
-msgid "Frontend Options"
+#: includes/settings/class-alg-wc-pn-settings-section.php:282
+msgid "Write one note for all products of a category or tag."
 msgstr ""
 
-#: includes/settings/class-alg-wc-pn-settings-section.php:295
+#: includes/settings/class-alg-wc-pn-settings-section.php:283
+msgid "The note field is on the category and tag edit pages, under \"Products\"."
+msgstr ""
+
+#: includes/settings/class-alg-wc-pn-settings-section.php:297
+msgid "Store pages"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pn-settings-section.php:305
 msgid "Show product notes in tab on frontend."
 msgstr ""
 
-#: includes/settings/class-alg-wc-pn-settings-section.php:301
+#: includes/settings/class-alg-wc-pn-settings-section.php:311
 msgid "Tab title"
 msgstr ""
 
-#: includes/settings/class-alg-wc-pn-settings-section.php:307
+#: includes/settings/class-alg-wc-pn-settings-section.php:317
 msgid "Tab title per product"
 msgstr ""
 
-#: includes/settings/class-alg-wc-pn-settings-section.php:313
+#: includes/settings/class-alg-wc-pn-settings-section.php:323
 msgid "Tab priority (i.e., position)"
 msgstr ""
 
-#: includes/settings/class-alg-wc-pn-settings-section.php:321
+#: includes/settings/class-alg-wc-pn-settings-section.php:331
 msgid "Show product notes in product meta on frontend."
 msgstr ""
 
-#: includes/settings/class-alg-wc-pn-settings-section.php:327
+#: includes/settings/class-alg-wc-pn-settings-section.php:337
 msgid "Position"
 msgstr ""
 
-#: includes/settings/class-alg-wc-pn-settings-section.php:333
+#: includes/settings/class-alg-wc-pn-settings-section.php:343
 msgid "Before product meta"
 msgstr ""
 
-#: includes/settings/class-alg-wc-pn-settings-section.php:334
+#: includes/settings/class-alg-wc-pn-settings-section.php:344
 msgid "After product meta"
 msgstr ""
 
 #. translators: %s: section title
-#: includes/settings/class-alg-wc-pn-settings-section.php:347
+#: includes/settings/class-alg-wc-pn-settings-section.php:357
 #, php-format
 msgid "Show product notes on frontend: %s."
 msgstr ""
 
-#: includes/settings/class-alg-wc-pn-settings-section.php:355
+#: includes/settings/class-alg-wc-pn-settings-section.php:365
 msgid "Position(s)"
 msgstr ""
 
-#: includes/settings/class-alg-wc-pn-settings-section.php:356
+#: includes/settings/class-alg-wc-pn-settings-section.php:366
 msgid "New option fields will be displayed after you \"Save changes\"."
 msgstr ""
 
 #. translators: %s: hook name
-#: includes/settings/class-alg-wc-pn-settings-section.php:376
-#: includes/settings/class-alg-wc-pn-settings-section.php:396
+#: includes/settings/class-alg-wc-pn-settings-section.php:386
+#: includes/settings/class-alg-wc-pn-settings-section.php:406
 #, php-format
 msgid "Position: %s"
 msgstr ""
 
-#: includes/settings/class-alg-wc-pn-settings-section.php:392
+#: includes/settings/class-alg-wc-pn-settings-section.php:402
 msgid "Priority (i.e., order inside the \"Position\")"
 msgstr ""
 
 #. translators: %s: list of known priorities for the hook
-#: includes/settings/class-alg-wc-pn-settings-section.php:404
+#: includes/settings/class-alg-wc-pn-settings-section.php:414
 #, php-format
 msgid "Known priorities: %s"
 msgstr ""
 
-#: includes/settings/class-alg-wc-pn-settings-section.php:424
+#: includes/settings/class-alg-wc-pn-settings-section.php:434
 msgid "Show product notes in variation descriptions on frontend."
 msgstr ""
 
 #. translators: %s: option name
-#: includes/settings/class-alg-wc-pn-settings-section.php:428
+#: includes/settings/class-alg-wc-pn-settings-section.php:438
 #, php-format
 msgid "Please note that \"%s\" option must be enabled."
 msgstr ""
 
-#: includes/settings/class-alg-wc-pn-settings-section.php:440
+#: includes/settings/class-alg-wc-pn-settings-section.php:450
 msgid "Show product notes in cart on frontend."
 msgstr ""
 
-#: includes/settings/class-alg-wc-pn-settings-section.php:446
-msgid "Checkout"
-msgstr ""
-
-#: includes/settings/class-alg-wc-pn-settings-section.php:448
+#: includes/settings/class-alg-wc-pn-settings-section.php:458
 msgid "Show product notes in checkout on frontend."
 msgstr ""
 
-#: includes/settings/class-alg-wc-pn-settings-section.php:460
+#: includes/settings/class-alg-wc-pn-settings-section.php:470
 msgid "Logged users only"
 msgstr ""
 
-#: includes/settings/class-alg-wc-pn-settings-section.php:462
+#: includes/settings/class-alg-wc-pn-settings-section.php:472
 msgid "Show public product notes to logged in users only."
 msgstr ""
 
-#: includes/settings/class-alg-wc-pn-settings-section.php:482
-msgid "Backend Options"
+#: includes/settings/class-alg-wc-pn-settings-section.php:492
+msgid "Admin area, orders and emails"
 msgstr ""
 
-#: includes/settings/class-alg-wc-pn-settings-section.php:498
-#: includes/settings/class-alg-wc-pn-settings-section.php:521
-#: includes/settings/class-alg-wc-pn-settings-section.php:534
+#: includes/settings/class-alg-wc-pn-settings-section.php:497
+#: includes/settings/class-alg-wc-pn-settings-section.php:520
+#: includes/settings/class-alg-wc-pn-settings-section.php:533
 msgid "Visual editor"
 msgstr ""
 
-#: includes/settings/class-alg-wc-pn-settings-section.php:499
+#: includes/settings/class-alg-wc-pn-settings-section.php:498
 msgid "Use visual editor in product notes."
 msgstr ""
 
-#: includes/settings/class-alg-wc-pn-settings-section.php:500
-#: includes/settings/class-alg-wc-pn-settings-section.php:516
-#: includes/settings/class-alg-wc-pn-settings-section.php:522
+#: includes/settings/class-alg-wc-pn-settings-section.php:499
+#: includes/settings/class-alg-wc-pn-settings-section.php:515
+#: includes/settings/class-alg-wc-pn-settings-section.php:521
 msgid "Product notes"
 msgstr ""
 
-#: includes/settings/class-alg-wc-pn-settings-section.php:507
+#: includes/settings/class-alg-wc-pn-settings-section.php:506
 msgid "Use <em>simplified</em> visual editor in variation notes."
 msgstr ""
 
-#: includes/settings/class-alg-wc-pn-settings-section.php:508
-#: includes/settings/class-alg-wc-pn-settings-section.php:529
-#: includes/settings/class-alg-wc-pn-settings-section.php:535
+#: includes/settings/class-alg-wc-pn-settings-section.php:507
+#: includes/settings/class-alg-wc-pn-settings-section.php:528
+#: includes/settings/class-alg-wc-pn-settings-section.php:534
 msgid "Variation notes"
 msgstr ""
 
-#: includes/settings/class-alg-wc-pn-settings-section.php:515
+#: includes/settings/class-alg-wc-pn-settings-section.php:514
 msgid "Textarea style"
 msgstr ""
 
-#: includes/settings/class-alg-wc-pn-settings-section.php:517
+#: includes/settings/class-alg-wc-pn-settings-section.php:516
 msgid "Styling for the textarea input on product's admin edit page."
 msgstr ""
 
 #. translators: %1$s: option name, %2$s: option name
-#: includes/settings/class-alg-wc-pn-settings-section.php:520
-#: includes/settings/class-alg-wc-pn-settings-section.php:533
+#: includes/settings/class-alg-wc-pn-settings-section.php:519
+#: includes/settings/class-alg-wc-pn-settings-section.php:532
 #, php-format
 msgid "Ignored if \"%1$s > %2$s\" option is enabled."
 msgstr ""
 
-#: includes/settings/class-alg-wc-pn-settings-section.php:530
+#: includes/settings/class-alg-wc-pn-settings-section.php:529
 msgid "Styling for the textarea input on variation's admin edit page."
 msgstr ""
 
@@ -641,11 +731,11 @@ msgid "Item meta key: %s"
 msgstr ""
 
 #: includes/settings/class-alg-wc-pn-settings-section.php:584
-msgid "Show product notes in admin order emails."
+msgid "Show product notes in the order emails that the store gets, e.g., \"New order\"."
 msgstr ""
 
 #: includes/settings/class-alg-wc-pn-settings-section.php:598
-msgid "Show product notes in customer order emails."
+msgid "Show product notes in the order emails that customers get. The notes are also on the order confirmation page and in \"My account\"."
 msgstr ""
 
 #: includes/settings/class-alg-wc-pn-settings-section.php:611
@@ -681,127 +771,259 @@ msgid "Make product notes importable in \"Products > Import\"."
 msgstr ""
 
 #: includes/settings/class-alg-wc-pn-settings-section.php:647
-msgid "Quick edit"
+msgid "Import and export format"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pn-settings-section.php:648
+msgid "Keep notes separate"
 msgstr ""
 
 #: includes/settings/class-alg-wc-pn-settings-section.php:649
-msgid "Make product notes editable in \"Quick Edit\"."
+msgid "Each note, with its label, starts under a line with three dashes in the same CSV cell. Without this option, all notes of a product become one note after an import."
 msgstr ""
 
 #: includes/settings/class-alg-wc-pn-settings-section.php:656
-msgid "Bulk edit"
+msgid "Quick edit"
 msgstr ""
 
 #: includes/settings/class-alg-wc-pn-settings-section.php:658
+msgid "Make product notes editable in \"Quick Edit\"."
+msgstr ""
+
+#: includes/settings/class-alg-wc-pn-settings-section.php:665
+msgid "Bulk edit"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pn-settings-section.php:667
 msgid "Make product notes editable in \"Bulk Actions > Edit\"."
 msgstr ""
 
-#: includes/settings/class-alg-wc-pn-settings-section.php:669
-msgid "Compatibility Options"
+#: includes/settings/class-alg-wc-pn-settings-section.php:677
+msgid "PDF documents and other plugins"
+msgstr ""
+
+#. translators: 1: plugin link, 2: shortcode
+#: includes/settings/class-alg-wc-pn-settings-section.php:687
+#, php-format
+msgid "Show product notes under the product names in documents from the %1$s plugin. In a custom template, use %2$s."
+msgstr ""
+
+#: includes/settings/class-alg-wc-pn-settings-section.php:689
+msgid "PDF Invoices"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pn-settings-section.php:701
+msgid "Documents. Customers get their invoice, so keep private notes on the packing slip."
+msgstr ""
+
+#: includes/settings/class-alg-wc-pn-settings-section.php:702
+msgid "Documents"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pn-settings-section.php:709
+msgid "Packing slip"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pn-settings-section.php:710
+msgid "Invoice"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pn-settings-section.php:711
+msgid "Proforma invoice"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pn-settings-section.php:712
+msgid "Custom documents"
 msgstr ""
 
 #. translators: %s: plugin link
-#: includes/settings/class-alg-wc-pn-settings-section.php:689
+#: includes/settings/class-alg-wc-pn-settings-section.php:721
 #, php-format
 msgid "Show product notes in PDF documents from the %s plugin."
 msgstr ""
 
 #. translators: %s: example template types
-#: includes/settings/class-alg-wc-pn-settings-section.php:703
+#: includes/settings/class-alg-wc-pn-settings-section.php:735
 #, php-format
 msgid "Comma separated list of PDF document template types to show product notes in, e.g., %s."
 msgstr ""
 
-#: includes/settings/class-alg-wc-pn-settings-section.php:707
+#: includes/settings/class-alg-wc-pn-settings-section.php:739
 msgid "Leave empty to show notes in all template types."
 msgstr ""
 
-#: includes/settings/class-alg-wc-pn-settings-section.php:715
-#: includes/settings/class-alg-wc-pn-settings-section.php:721
+#: includes/settings/class-alg-wc-pn-settings-section.php:747
+#: includes/settings/class-alg-wc-pn-settings-section.php:753
 msgid "Product/Review CSV Import Export"
 msgstr ""
 
 #. translators: 1: plugin link, 2: plugin author
-#: includes/settings/class-alg-wc-pn-settings-section.php:719
+#: includes/settings/class-alg-wc-pn-settings-section.php:751
 #, php-format
 msgid "Make product notes importable in the %1$s plugin (by %2$s)."
 msgstr ""
 
-#: includes/settings/class-alg-wc-pn-settings-section.php:731
-#: includes/settings/class-alg-wc-pn-settings-section.php:737
+#: includes/settings/class-alg-wc-pn-settings-section.php:763
+#: includes/settings/class-alg-wc-pn-settings-section.php:769
 msgid "Dokan"
 msgstr ""
 
 #. translators: 1: plugin link
-#: includes/settings/class-alg-wc-pn-settings-section.php:735
+#: includes/settings/class-alg-wc-pn-settings-section.php:767
 #, php-format
 msgid "Show product notes in vendor product form from the %s plugin."
 msgstr ""
 
-#: includes/settings/class-alg-wc-pn-settings-section.php:746
+#: includes/settings/class-alg-wc-pn-settings-section.php:778
 msgid "Title"
 msgstr ""
 
-#: includes/settings/class-alg-wc-pn-settings-section.php:754
+#: includes/settings/class-alg-wc-pn-settings-section.php:786
 msgid "Textarea placeholder"
 msgstr ""
 
-#: includes/settings/class-alg-wc-pn-settings-section.php:762
+#: includes/settings/class-alg-wc-pn-settings-section.php:788
+msgid "Enter some product notes..."
+msgstr ""
+
+#: includes/settings/class-alg-wc-pn-settings-section.php:794
 msgid "Textarea rows"
 msgstr ""
 
-#: includes/settings/class-alg-wc-pn-settings-section.php:777
+#: includes/settings/class-alg-wc-pn-settings-section.php:809
 msgid "Tools"
 msgstr ""
 
-#: includes/settings/class-alg-wc-pn-settings-section.php:778
+#: includes/settings/class-alg-wc-pn-settings-section.php:810
 msgid "Check the box and save changes to run the tool."
 msgstr ""
 
-#: includes/settings/class-alg-wc-pn-settings-section.php:779
+#: includes/settings/class-alg-wc-pn-settings-section.php:811
 msgid "Please note that there is no undo for these tools."
 msgstr ""
 
-#: includes/settings/class-alg-wc-pn-settings-section.php:795
+#: includes/settings/class-alg-wc-pn-settings-section.php:816
 msgid "Products"
 msgstr ""
 
-#: includes/settings/class-alg-wc-pn-settings-section.php:797
+#: includes/settings/class-alg-wc-pn-settings-section.php:818
 msgid "Deletes all notes for all products."
 msgstr ""
 
-#: includes/settings/class-alg-wc-pn-settings-section.php:803
+#: includes/settings/class-alg-wc-pn-settings-section.php:825
 msgid "Orders"
 msgstr ""
 
-#: includes/settings/class-alg-wc-pn-settings-section.php:804
+#: includes/settings/class-alg-wc-pn-settings-section.php:826
 msgid "Add"
 msgstr ""
 
-#: includes/settings/class-alg-wc-pn-settings-section.php:805
-msgid "Adds product notes to all orders items meta."
+#: includes/settings/class-alg-wc-pn-settings-section.php:827
+msgid "Adds the current product notes to all old orders. Notes that are already in an order are kept."
 msgstr ""
 
-#: includes/settings/class-alg-wc-pn-settings-section.php:814
-msgid "Deletes all products notes from all orders items meta."
+#: includes/settings/class-alg-wc-pn-settings-section.php:836
+msgid "Deletes the product notes from all orders."
 msgstr ""
 
-#: includes/settings/class-alg-wc-pn-settings.php:95
+#: includes/settings/class-alg-wc-pn-settings.php:124
+msgid "This deletes notes for good. There is no undo. Delete them now?"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pn-settings.php:148
+msgid "Product Notes for WooCommerce"
+msgstr ""
+
+#. Translators: %s: Version number.
+#: includes/settings/class-alg-wc-pn-settings.php:152
+#, php-format
+msgid "Version %s"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pn-settings.php:157
+msgid "Documentation"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pn-settings.php:158
+msgid "Support"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pn-settings.php:161
+msgid "Settings sections"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pn-settings.php:280
+msgid "Notes in orders and order emails"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pn-settings.php:281
+msgid "Notes on packing slips and invoices"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pn-settings.php:282
+msgid "Labels with a color, e.g., Supplier or Fragile"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pn-settings.php:283
+msgid "One note for a whole category or tag"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pn-settings.php:284
+msgid "Packing check: staff read the notes before an order is completed"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pn-settings.php:285
+msgid "Import, export, quick edit and bulk edit"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pn-settings.php:286
+msgid "Find products by the text of their notes"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pn-settings.php:289
+msgid "Do more with Pro"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pn-settings.php:291
+msgid "Get the Pro version"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pn-settings.php:320
+msgid "Pro"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pn-settings.php:343
+msgid "Color"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pn-settings.php:345
+msgid "Label name"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pn-settings.php:346
+msgid "Remove"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pn-settings.php:369
+msgid "Add label"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pn-settings.php:413
 msgid "Reset Settings"
 msgstr ""
 
-#: includes/settings/class-alg-wc-pn-settings.php:100
+#: includes/settings/class-alg-wc-pn-settings.php:418
 msgid "Reset section settings"
 msgstr ""
 
-#: includes/settings/class-alg-wc-pn-settings.php:101
+#: includes/settings/class-alg-wc-pn-settings.php:419
 msgid "Reset"
 msgstr ""
 
-#: includes/settings/class-alg-wc-pn-settings.php:102
+#: includes/settings/class-alg-wc-pn-settings.php:420
 msgid "Check the box and save changes to reset."
 msgstr ""
 
-#: includes/settings/class-alg-wc-pn-settings.php:142
+#: includes/settings/class-alg-wc-pn-settings.php:460
 msgid "Your settings have been reset."
 msgstr ""

@@ -94,8 +94,19 @@ if ( ! class_exists( 'Alg_WC_PN_Settings_Advanced' ) ) :
 					'id'    => 'alg_wc_pn_advanced_options',
 				),
 				array(
+					'title'    => __( 'Improved display', 'product-notes-for-woocommerce' ),
+					'desc'     => __( 'Enable', 'product-notes-for-woocommerce' ),
+					'desc_tip' => (
+						__( 'Shows notes in the cart and checkout blocks, adds the note of the variable product to the note of the variation in the cart and at checkout, and shows notes from the visual editor with their formatting.', 'product-notes-for-woocommerce' ) . '<br>' .
+						__( 'Customers can see the difference, so look at your store after you turn it on.', 'product-notes-for-woocommerce' )
+					),
+					'id'       => 'alg_wc_pn_improved_display',
+					'type'     => 'checkbox',
+					'default'  => get_option( 'alg_wc_pn_new_install', 'no' ),
+				),
+				array(
 					'title'   => __( 'WPML', 'product-notes-for-woocommerce' ),
-					'desc'    => __( 'Use default language product ID', 'product-notes-for-woocommerce' ),
+					'desc'    => __( 'Use the notes of the product in the default language for all translations', 'product-notes-for-woocommerce' ),
 					'id'      => 'alg_wc_pn_wpml_use_default_language_product_id',
 					'type'    => 'checkbox',
 					'default' => 'no',
@@ -109,10 +120,10 @@ if ( ! class_exists( 'Alg_WC_PN_Settings_Advanced' ) ) :
 			$formatting_settings = array();
 			$options             = array(
 				'do_shortcode'   => __( 'Process shortcodes', 'product-notes-for-woocommerce' ),
-				'do_esc_html'    => __( 'Escape HTML', 'product-notes-for-woocommerce' ),
+				'do_esc_html'    => __( 'Show HTML tags as text', 'product-notes-for-woocommerce' ),
 				'do_wpautop'     => __( 'Replace line breaks', 'product-notes-for-woocommerce' ),
-				'make_clickable' => __( 'Convert plaintext URI to HTML links', 'product-notes-for-woocommerce' ),
-				'glue'           => __( 'Notes glue', 'product-notes-for-woocommerce' ),
+				'make_clickable' => __( 'Turn web addresses into links', 'product-notes-for-woocommerce' ),
+				'glue'           => __( 'Between notes', 'product-notes-for-woocommerce' ),
 				'content'        => __( 'Content', 'product-notes-for-woocommerce' ),
 			);
 			$types               = array(
@@ -122,15 +133,18 @@ if ( ! class_exists( 'Alg_WC_PN_Settings_Advanced' ) ) :
 				'loop'                  => __( 'Shop pages', 'product-notes-for-woocommerce' ),
 				'variation_description' => __( 'Variation description', 'product-notes-for-woocommerce' ),
 				'cart'                  => __( 'Cart', 'product-notes-for-woocommerce' ),
+				'checkout'              => __( 'Checkout', 'product-notes-for-woocommerce' ),
 				'products_column'       => __( 'Admin products list column', 'product-notes-for-woocommerce' ),
 				'admin_orders'          => __( 'Admin orders', 'product-notes-for-woocommerce' ),
 				'admin_emails'          => __( 'Admin emails', 'product-notes-for-woocommerce' ),
 				'customer_emails'       => __( 'Customer emails', 'product-notes-for-woocommerce' ),
 				'export'                => __( 'Export', 'product-notes-for-woocommerce' ),
+				'wpf_pdf'               => __( 'PDF Invoices by WPFactory', 'product-notes-for-woocommerce' ),
 				'wpo_wcpdf'             => __( 'WooCommerce PDF Invoices & Packing Slips', 'product-notes-for-woocommerce' ),
 			);
 			foreach ( $options as $option => $option_title ) {
-				$i = 0;
+				$i     = 0;
+				$group = array();
 				foreach ( $types as $type => $type_title ) {
 					$default = alg_wc_pn()->core->formatter->get_default_args( $type );
 					foreach ( array( 'private', 'public' ) as $private_or_public ) {
@@ -171,19 +185,19 @@ if ( ! class_exists( 'Alg_WC_PN_Settings_Advanced' ) ) :
 								'<em>%product_notes%</em>'
 							);
 						} else {
-							$_settings['checkboxgroup'] = (
-								1 === $i ?
-								'start' :
-								(
-									count( $options ) * count( $types ) * 2 === $i ?
-									'end' :
-									''
-								)
-							);
+							$_settings['checkboxgroup'] = ( 1 === $i ? 'start' : '' );
 						}
-						$formatting_settings[] = $_settings;
+						$group[] = $_settings;
 					}
 				}
+				if ( 'checkbox' === ( $group[0]['type'] ?? '' ) ) {
+					if ( 1 === count( $group ) ) {
+						unset( $group[0]['checkboxgroup'] );
+					} else {
+						$group[ count( $group ) - 1 ]['checkboxgroup'] = 'end';
+					}
+				}
+				$formatting_settings = array_merge( $formatting_settings, $group );
 			}
 			if ( ! empty( $formatting_settings ) ) {
 				$settings = array_merge(

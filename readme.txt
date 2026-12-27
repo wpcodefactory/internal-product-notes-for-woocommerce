@@ -1,6 +1,6 @@
 === Product Notes Tab & Private Admin Notes for WooCommerce ===
 Contributors: wpcodefactory, anbinder, karzin, omardabbas
-Tags: woocommerce, product, product note, woo commerce
+Tags: woocommerce, product notes, private notes, product tab, order notes
 Requires at least: 4.8
 Tested up to: 7.1
 Requires PHP: 7.0
@@ -8,47 +8,69 @@ Stable tag: 3.2.3
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
-Add notes to WooCommerce products.
+Keep private notes for your staff on every product, and show public notes to customers in a product tab, in the cart and at checkout.
 
 == Description ==
 
-**Product Notes for WooCommerce** plugin lets you add notes to WooCommerce products.
+Write down what your team must know about a product: the supplier code, the shelf, how to pack it. **Private notes** are for admins and shop managers only. **Public notes** are for your customers, for example care tips or delivery details.
 
-### &#9989; Main Features ###
+### Main Features ###
 
-* Add **multiple notes per product**.
-* Add product notes **per variation**.
-* Make notes **public** or **private**.
-* Notes will be visible on **product edit page**.
-* Display the notes on **frontend** ("private" notes will be visible to admin and shop manager only): in new **product tab**, in single **product meta** section, on multiple additional positions on **single product** page, on **shop** (e.g., category) pages.
-* And more...
+* Add **as many notes as you want** to each product.
+* Add notes **per variation**.
+* Show public notes in a **product tab**, with your own tab title, for all products or per product.
+* Show notes in the **product meta**, in other places on the **product page**, and on **shop pages**.
+* Show notes in the **cart** and at **checkout**, in the classic pages and in the cart and checkout blocks.
+* Show public notes to **logged-in customers** only.
+* Private notes in the store are visible to admins and shop managers only.
+* Use the **visual editor** in notes.
+* Set how the notes look: line breaks, links, shortcodes, HTML.
+* Use the `[alg_wc_product_notes]` **shortcode** in your own pages.
 
-### &#127942; Premium Version ###
+### Premium Version ###
 
-With [premium plugin version](https://wpfactory.com/item/product-notes-for-woocommerce/) you can:
+With [Product Notes for WooCommerce Pro](https://wpfactory.com/item/product-notes-for-woocommerce/) your notes follow the product to the order and the parcel:
 
-* Display the notes in **admin products list** column.
-* Make the notes **searchable** by admin (in backend).
-* **Export** and **import** the notes.
-* Display the notes in **admin orders**.
-* Add the notes to **admin emails** and **customer emails** (public notes only).
-* Edit the notes via **bulk** and **quick** edit.
-* And more...
+* **Labels with a color** for private notes: Supplier, Shelf, Packing, Fragile, or your own.
+* **Notes on packing slips and invoices** of the PDF Invoices plugin by WPFactory, variations included.
+* **One note for a whole category or tag.**
+* **Packing check**: staff tick the notes of an order before they can complete it.
+* Notes on the **order page**, saved with the order if you want.
+* Notes in **admin emails** and **customer emails** (public notes only).
+* Notes in the **products list**, in admin **search**, and in **quick edit** and **bulk edit**.
+* **Export and import** notes with the WooCommerce CSV tools.
+* Notes in documents of the "WooCommerce PDF Invoices & Packing Slips" plugin, and in the "Dokan" vendor form.
 
-### &#128472; Feedback ###
+### Good to Know ###
 
-* We are open to your suggestions and feedback. Thank you for using or trying out one of our plugins!
-* [Visit plugin site](https://wpfactory.com/item/product-notes-for-woocommerce/).
-
-### &#8505; More ###
-
-* The plugin is **"High-Performance Order Storage (HPOS)"** compatible.
+* The plugin works with the WooCommerce **High-Performance Order Storage (HPOS)**.
+* [Documentation](https://wpfactory.com/docs/product-notes-tab/)
+* [Support and ideas](https://wpfactory.com/contact-us/)
 
 == Installation ==
 
 1. Upload the entire plugin folder to the `/wp-content/plugins/` directory.
 2. Activate the plugin through the "Plugins" menu in WordPress.
-3. Start by visiting plugin settings at "WooCommerce > Settings > Product Notes".
+3. Go to "WPFactory > Product Notes" for the settings.
+4. Open a product. The "Private notes" and "Public notes" boxes are on the edit page.
+
+== Frequently Asked Questions ==
+
+= Can customers see private notes? =
+
+No. Private notes show only to admins and shop managers, also when you turn them on for store pages.
+
+= Where do I write a note for one variation? =
+
+Turn on "Note per variation" in the settings. The note field is then in the "Variations" tab of the product.
+
+= I have updated the plugin. Why does my store look the same? =
+
+New display options stay off in stores that already use the plugin. To show notes in the cart and checkout blocks, turn on "Improved display" in "WPFactory > Product Notes > Advanced".
+
+= Can I use a shortcode? =
+
+Yes: `[alg_wc_product_notes private_or_public="public"]`. Add `product_id="123"` to show the notes of another product.
 
 == Changelog ==
 

@@ -1,7 +1,7 @@
 /**
  * Product Notes for WooCommerce - Admin JS
  *
- * @version 2.5.1
+ * @version 3.3.0
  * @since   2.0.0
  *
  * @author WPFactory
@@ -11,91 +11,30 @@ jQuery(document).ready(function () {
 	/**
 	 * Add fields.
 	 *
-	 * @version 2.5.1
+	 * @version 3.3.0
 	 * @since   2.0.0
 	 *
-	 * @todo (dev) code refactoring, i.e., `foreach ( array( 'private', 'public' ) as $private_or_public )`
 	 * @todo (dev) "delete" with AJAX
 	 */
-	jQuery("#" + alg_wc_pn.private_id + "_add").click(function (event) {
-		var num = parseInt(jQuery("#" + alg_wc_pn.private_id + "_num").val());
-		var ta =
-			'<textarea name="' +
-			alg_wc_pn.private_id +
-			"[" +
-			num +
-			']" id="' +
-			alg_wc_pn.private_id +
-			"_" +
-			num +
-			'" class="' +
-			alg_wc_pn.private_id +
-			'"></textarea><br>';
-		var del =
-			'<input type="checkbox" name="' +
-			alg_wc_pn.private_id +
-			"_del[" +
-			num +
-			']" id="' +
-			alg_wc_pn.private_id +
-			"_del_" +
-			num +
-			'"> ' +
-			'<label for="' +
-			alg_wc_pn.private_id +
-			"_del_" +
-			num +
-			'">' +
-			alg_wc_pn.delete_text +
-			"</label>";
-		jQuery("div." + alg_wc_pn.private_id + "_wrap").prepend("<hr>" + ta + del);
-		if (alg_wc_pn.private_is_wp_editor) {
-			wp.editor.initialize(
-				alg_wc_pn.private_id + "_" + num,
-				alg_wc_pn_get_wp_editor_settings(),
+	["private", "public"].forEach(function (type) {
+		var id = alg_wc_pn[type + "_id"];
+		jQuery("#" + id + "_add").click(function () {
+			var num = parseInt(jQuery("#" + id + "_num").val());
+			var name = "[" + num + "]";
+			var ta =
+				'<textarea name="' + id + name + '" id="' + id + "_" + num + '" class="' + id + '"></textarea><br>';
+			var fields = alg_wc_pn[type + "_fields"];
+			var del =
+				'<input type="checkbox" name="' + id + "_del" + name + '" id="' + id + "_del_" + num + '"> ' +
+				'<label for="' + id + "_del_" + num + '">' + alg_wc_pn.delete_text + "</label>";
+			jQuery("div." + id + "_wrap").prepend(
+				"<hr>" + ta + (fields ? fields.replace(/%num%/g, num) + "<br>" : "") + del,
 			);
-		}
-		jQuery("#" + alg_wc_pn.private_id + "_num").val(num + 1);
-	});
-	jQuery("#" + alg_wc_pn.public_id + "_add").click(function (event) {
-		var num = parseInt(jQuery("#" + alg_wc_pn.public_id + "_num").val());
-		var ta =
-			'<textarea name="' +
-			alg_wc_pn.public_id +
-			"[" +
-			num +
-			']" id="' +
-			alg_wc_pn.public_id +
-			"_" +
-			num +
-			'" class="' +
-			alg_wc_pn.public_id +
-			'"></textarea><br>';
-		var del =
-			'<input type="checkbox" name="' +
-			alg_wc_pn.public_id +
-			"_del[" +
-			num +
-			']" id="' +
-			alg_wc_pn.public_id +
-			"_del_" +
-			num +
-			'"> ' +
-			'<label for="' +
-			alg_wc_pn.public_id +
-			"_del_" +
-			num +
-			'">' +
-			alg_wc_pn.delete_text +
-			"</label>";
-		jQuery("div." + alg_wc_pn.public_id + "_wrap").prepend("<hr>" + ta + del);
-		if (alg_wc_pn.public_is_wp_editor) {
-			wp.editor.initialize(
-				alg_wc_pn.public_id + "_" + num,
-				alg_wc_pn_get_wp_editor_settings(),
-			);
-		}
-		jQuery("#" + alg_wc_pn.public_id + "_num").val(num + 1);
+			if (alg_wc_pn[type + "_is_wp_editor"]) {
+				wp.editor.initialize(id + "_" + num, alg_wc_pn_get_wp_editor_settings());
+			}
+			jQuery("#" + id + "_num").val(num + 1);
+		});
 	});
 
 	/**

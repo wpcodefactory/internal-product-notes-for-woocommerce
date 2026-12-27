@@ -43,6 +43,16 @@ if ( ! class_exists( 'Alg_WC_PN' ) ) :
 		public $core;
 
 		/**
+		 * Settings page.
+		 *
+		 * @version 3.3.0
+		 * @since   3.3.0
+		 *
+		 * @var Alg_WC_PN_Settings
+		 */
+		public $settings_page;
+
+		/**
 		 * Single instance of the class.
 		 *
 		 * @version 3.2.0
@@ -236,8 +246,8 @@ if ( ! class_exists( 'Alg_WC_PN' ) ) :
 					'menu_title'         => __( 'Product Notes', 'product-notes-for-woocommerce' ),
 					'page_title'         => __( 'Product Notes', 'product-notes-for-woocommerce' ),
 					'plugin_icon'        => array(
-						'get_url_method'    => 'wporg_plugins_api',
-						'wporg_plugin_slug' => 'product-notes-for-woocommerce',
+						'get_url_method' => 'manual',
+						'url'            => $this->plugin_url() . '/assets/images/icon.svg',
 					),
 				)
 			);
@@ -254,18 +264,58 @@ if ( ! class_exists( 'Alg_WC_PN' ) ) :
 		 * @return array Modified array of WooCommerce settings.
 		 */
 		public function add_woocommerce_settings_tab( $settings ) {
-			$settings[] = require_once plugin_dir_path( __FILE__ ) . 'settings/class-alg-wc-pn-settings.php';
+			if ( ! isset( $this->settings_page ) ) {
+				$this->settings_page = require_once plugin_dir_path( __FILE__ ) . 'settings/class-alg-wc-pn-settings.php';
+			}
+			$settings[] = $this->settings_page;
 			return $settings;
 		}
 
 		/**
 		 * Version updated.
 		 *
-		 * @version 1.0.0
+		 * @version 3.3.0
 		 * @since   1.0.0
 		 */
 		public function version_updated() {
+			if ( $this->is_new_install() ) {
+				update_option( 'alg_wc_pn_new_install', 'yes' );
+			}
 			update_option( 'alg_wc_product_notes_version', $this->version );
+		}
+
+		/**
+		 * Is new install, i.e., the plugin has never saved an option or a note.
+		 *
+		 * Stores that already use the plugin keep the way their notes are shown.
+		 *
+		 * @version 3.3.0
+		 * @since   3.3.0
+		 *
+		 * @return bool
+		 */
+		public function is_new_install() {
+			global $wpdb;
+			if ( '' !== (string) get_option( 'alg_wc_product_notes_version', '' ) ) {
+				return false;
+			}
+			// phpcs:disable WordPress.DB.DirectDatabaseQuery
+			return (
+				! $wpdb->get_var(
+					$wpdb->prepare(
+						"SELECT option_id FROM {$wpdb->options} WHERE option_name LIKE %s LIMIT 1",
+						$wpdb->esc_like( 'alg_wc_pn_' ) . '%'
+					)
+				) &&
+				! $wpdb->get_var(
+					$wpdb->prepare(
+						"SELECT meta_id FROM {$wpdb->postmeta} WHERE meta_key IN ( %s, %s ) LIMIT 1",
+						'_' . $this->get_id( 'private' ),
+						'_' . $this->get_id( 'public' )
+					)
+				)
+			);
+			// phpcs:enable WordPress.DB.DirectDatabaseQuery
 		}
 
 		/**

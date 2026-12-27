@@ -91,6 +91,127 @@ if ( ! class_exists( 'Alg_WC_PN_Display_Frontend' ) ) :
 
 			// Checkout.
 			add_action( 'woocommerce_cart_item_name', array( $this, 'display_in_checkout' ), 10, 2 );
+
+			// Cart and checkout blocks.
+			add_filter( 'woocommerce_get_item_data', array( $this, 'display_in_blocks' ), 10, 2 );
+		}
+
+		/**
+		 * Get note values for a cart item.
+		 *
+		 * @version 3.3.0
+		 * @since   3.3.0
+		 *
+		 * @param string $private_or_public Private or public.
+		 * @param array  $cart_item         The cart item.
+		 *
+		 * @return array
+		 */
+		public function get_cart_item_note_values( $private_or_public, $cart_item ) {
+			$core = alg_wc_pn()->core;
+
+			if ( empty( $cart_item['variation_id'] ) ) {
+				return $core->get_product_note_values( $private_or_public, $cart_item['product_id'], 'cart' );
+			}
+
+			if ( ! $core->is_improved_display() ) {
+				return $core->get_product_note_values( $private_or_public, $cart_item['variation_id'], 'cart' );
+			}
+
+			// The note of the variable product, then the note of the chosen variation.
+			return array_merge(
+				array_values( $core->get_product_note_values( $private_or_public, $cart_item['product_id'] ) ),
+				array_values( $core->get_product_note_values( $private_or_public, $cart_item['variation_id'] ) )
+			);
+		}
+
+		/**
+		 * Get places (`cart`, `checkout`) that the current request prints as blocks.
+		 *
+		 * The cart and checkout blocks get their items from the same Store API address, so the page they are on tells them apart.
+		 *
+		 * @version 3.3.0
+		 * @since   3.3.0
+		 *
+		 * @return array
+		 */
+		public function get_block_places() {
+			$is_store_api = (
+				method_exists( WC(), 'is_store_api_request' ) ?
+				WC()->is_store_api_request() :
+				( isset( $_SERVER['REQUEST_URI'] ) && false !== strpos( rawurldecode( esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ) ), 'wc/store/' ) )
+			);
+			if ( $is_store_api ) {
+				$referer = (string) wp_get_raw_referer();
+				foreach ( array( 'checkout', 'cart' ) as $place ) {
+					$url = untrailingslashit( (string) wc_get_page_permalink( $place ) );
+					if ( '' !== $url && untrailingslashit( home_url() ) !== $url && 0 === strpos( $referer, $url ) ) {
+						return array( $place );
+					}
+				}
+				return array( 'cart', 'checkout' );
+			}
+			$content = (string) get_post_field( 'post_content', get_queried_object_id() );
+			if ( is_checkout() && false !== strpos( $content, '<!-- wp:woocommerce/checkout ' ) ) {
+				return array( 'checkout' );
+			}
+			if ( is_cart() && false !== strpos( $content, '<!-- wp:woocommerce/cart ' ) ) {
+				return array( 'cart' );
+			}
+			return array();
+		}
+
+		/**
+		 * Display in the cart and checkout blocks.
+		 *
+		 * @version 3.3.0
+		 * @since   3.3.0
+		 *
+		 * @param array $item_data Item data.
+		 * @param array $cart_item The cart item.
+		 *
+		 * @return array
+		 */
+		public function display_in_blocks( $item_data, $cart_item ) {
+			if ( empty( $cart_item['product_id'] ) || ! alg_wc_pn()->core->is_improved_display() ) {
+				return $item_data;
+			}
+			foreach ( $this->get_block_places() as $place ) {
+				$is_added = false;
+				foreach ( alg_wc_pn_get_enabled_sections() as $private_or_public ) {
+					if (
+						'yes' !== get_option( "alg_wc_pn_{$private_or_public}_{$place}", 'no' ) ||
+						! $this->do_display( $private_or_public )
+					) {
+						continue;
+					}
+					$values = $this->get_cart_item_note_values( $private_or_public, $cart_item );
+					if ( array() === $values ) {
+						continue;
+					}
+					$item_data[] = array(
+						'key'   => (
+							'private' === $private_or_public ?
+							__( 'Private note', 'product-notes-for-woocommerce' ) :
+							__( 'Note', 'product-notes-for-woocommerce' )
+						),
+						'value' => wp_kses_post(
+							alg_wc_pn()->core->formatter->format_notes(
+								$values,
+								array_merge(
+									alg_wc_pn()->core->formatter->get_args( $private_or_public, $place ),
+									array( 'content' => '%product_notes%' ) // The block has its own wrapper.
+								)
+							)
+						),
+					);
+					$is_added    = true;
+				}
+				if ( $is_added ) {
+					break;
+				}
+			}
+			return $item_data;
 		}
 
 		/**
@@ -106,16 +227,15 @@ if ( ! class_exists( 'Alg_WC_PN_Display_Frontend' ) ) :
 			if ( ! is_checkout() ) {
 				return $item_name;
 			}
-			$product_id = ( ! empty( $cart_item['variation_id'] ) ? $cart_item['variation_id'] : $cart_item['product_id'] );
 			foreach ( alg_wc_pn_get_enabled_sections() as $private_or_public ) {
+				$values = $this->get_cart_item_note_values( $private_or_public, $cart_item );
 				if (
 					'yes' === get_option( "alg_wc_pn_{$private_or_public}_checkout", 'no' ) &&
 					$this->do_display( $private_or_public ) &&
-					array() !== alg_wc_pn()->core->get_product_note_values( $private_or_public, $product_id )
+					array() !== $values
 				) {
-					$item_name .= alg_wc_pn_get_product_notes(
-						$private_or_public,
-						$product_id,
+					$item_name .= alg_wc_pn()->core->formatter->format_notes(
+						$values,
 						alg_wc_pn()->core->formatter->get_args(
 							$private_or_public,
 							'checkout'
@@ -135,17 +255,16 @@ if ( ! class_exists( 'Alg_WC_PN_Display_Frontend' ) ) :
 		 * @param array $cart_item The cart item.
 		 */
 		public function display_in_cart( $cart_item ) {
-			$product_id = ( ! empty( $cart_item['variation_id'] ) ? $cart_item['variation_id'] : $cart_item['product_id'] );
 			foreach ( alg_wc_pn_get_enabled_sections() as $private_or_public ) {
+				$values = $this->get_cart_item_note_values( $private_or_public, $cart_item );
 				if (
 					'yes' === get_option( "alg_wc_pn_{$private_or_public}_cart", 'no' ) &&
 					$this->do_display( $private_or_public ) &&
-					array() !== alg_wc_pn()->core->get_product_note_values( $private_or_public, $product_id )
+					array() !== $values
 				) {
 					echo wp_kses_post(
-						alg_wc_pn_get_product_notes(
-							$private_or_public,
-							$product_id,
+						alg_wc_pn()->core->formatter->format_notes(
+							$values,
 							alg_wc_pn()->core->formatter->get_args(
 								$private_or_public,
 								'cart'
@@ -247,12 +366,12 @@ if ( ! class_exists( 'Alg_WC_PN_Display_Frontend' ) ) :
 
 			global $product;
 			$product_id = alg_wc_pn()->core->get_product_id( $product );
-			if ( ! isset( $this->content[ $single_or_loop ] ) ) {
-				$this->content[ $single_or_loop ] = get_option( "alg_wc_pn_{$private_or_public}_{$single_or_loop}_frontend_content", array() );
+			if ( ! isset( $this->content[ $private_or_public ][ $single_or_loop ] ) ) {
+				$this->content[ $private_or_public ][ $single_or_loop ] = get_option( "alg_wc_pn_{$private_or_public}_{$single_or_loop}_frontend_content", array() );
 			}
 			$filter                     = current_filter();
 			$formatting_args            = alg_wc_pn()->core->formatter->get_args( $private_or_public, $single_or_loop );
-			$formatting_args['content'] = ( $this->content[ $single_or_loop ][ $filter ] ?? '<p>%product_notes%</p>' );
+			$formatting_args['content'] = ( $this->content[ $private_or_public ][ $single_or_loop ][ $filter ] ?? '<p>%product_notes%</p>' );
 
 			echo wp_kses_post(
 				alg_wc_pn_get_product_notes(

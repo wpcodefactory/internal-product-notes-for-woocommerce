@@ -101,34 +101,109 @@ if ( ! class_exists( 'Alg_WC_PN_Core' ) ) :
 			if ( 0 === absint( $product_id ) ) {
 				$product_id = $this->get_product_id();
 			}
-			$product_notes = get_post_meta(
-				$product_id,
-				'_' . alg_wc_pn()->get_id( $private_or_public ),
-				true
+			$product_notes = $this->normalize_notes(
+				get_post_meta(
+					$product_id,
+					'_' . alg_wc_pn()->get_id( $private_or_public ),
+					true
+				)
 			);
 			return apply_filters(
 				'alg_wc_pn_get_product_notes',
-				( '' !== $product_notes ? $product_notes : array() ),
+				$product_notes,
 				$private_or_public,
 				$product_id
 			);
 		}
 
 		/**
+		 * Normalize notes.
+		 *
+		 * Old versions and import plugins can leave a note as plain text instead of a list of notes.
+		 *
+		 * @version 3.3.0
+		 * @since   3.3.0
+		 *
+		 * @param mixed $notes Notes, as they are stored.
+		 *
+		 * @return array
+		 */
+		public function normalize_notes( $notes ) {
+			if ( is_array( $notes ) ) {
+				return array_filter( $notes, 'is_array' );
+			}
+			return (
+				is_scalar( $notes ) && '' !== (string) $notes ?
+				array( array( 'value' => (string) $notes ) ) :
+				array()
+			);
+		}
+
+		/**
+		 * Is improved display enabled.
+		 *
+		 * It is on for new stores. Stores that used the plugin before version 3.3.0 turn it on themselves.
+		 *
+		 * @version 3.3.0
+		 * @since   3.3.0
+		 *
+		 * @return bool
+		 */
+		public function is_improved_display() {
+			return ( 'yes' === get_option( 'alg_wc_pn_improved_display', get_option( 'alg_wc_pn_new_install', 'no' ) ) );
+		}
+
+		/**
 		 * Get product note values.
 		 *
-		 * @version 2.2.0
+		 * @version 3.3.0
 		 * @since   2.0.0
 		 *
 		 * @param string $private_or_public Private or public.
 		 * @param int    $product_id        Product ID.
+		 * @param string $context           `display`, `cart` or `own` (only what is stored in the product itself, e.g., for editing and export).
 		 *
 		 * @todo (dev) optional `check_empty`
 		 */
-		public function get_product_note_values( $private_or_public, $product_id = 0 ) {
+		public function get_product_note_values( $private_or_public, $product_id = 0, $context = 'display' ) {
 			$result = $this->get_product_notes( $private_or_public, $product_id );
+			$result = apply_filters(
+				'alg_wc_pn_notes_to_display',
+				$result,
+				$private_or_public,
+				( 0 === absint( $product_id ) ? $this->get_product_id() : $product_id ),
+				$context
+			);
 			$result = array_filter( wp_list_pluck( $result, 'value' ), array( $this, 'check_empty' ) );
 			return apply_filters( 'alg_wc_pn_get_product_note_values', $result, $private_or_public, $product_id );
+		}
+
+		/**
+		 * Get note values of an order item: the product, and the variation if there are notes per variation.
+		 *
+		 * @version 3.3.0
+		 * @since   3.3.0
+		 *
+		 * @param string                      $private_or_public Private or public.
+		 * @param array|WC_Order_Item_Product $item              Order item.
+		 *
+		 * @return array
+		 */
+		public function get_item_note_values( $private_or_public, $item ) {
+			$values = array();
+			if ( ! empty( $item['product_id'] ) ) {
+				$values = array_values( $this->get_product_note_values( $private_or_public, $item['product_id'] ) );
+			}
+			if (
+				! empty( $item['variation_id'] ) &&
+				'yes' === get_option( "alg_wc_pn_{$private_or_public}_variations", 'no' )
+			) {
+				$values = array_merge(
+					$values,
+					array_values( $this->get_product_note_values( $private_or_public, $item['variation_id'] ) )
+				);
+			}
+			return $values;
 		}
 
 		/**
@@ -146,34 +221,75 @@ if ( ! class_exists( 'Alg_WC_PN_Core' ) ) :
 		/**
 		 * Set product notes.
 		 *
-		 * @version 2.0.0
+		 * @version 3.3.0
 		 * @since   2.0.0
 		 *
-		 * @param array  $notes             Notes to set.
+		 * @param array  $notes             Notes to set (unslashed).
 		 * @param string $private_or_public Private or public.
 		 * @param int    $product_id        Product ID.
 		 * @param array  $del               Notes to delete.
+		 * @param array  $extra             More data per note, e.g., `array( 0 => array( 'label' => 'shelf' ) )`.
 		 */
-		public function set_product_notes( $notes, $private_or_public, $product_id, $del = array() ) {
+		public function set_product_notes( $notes, $private_or_public, $product_id, $del = array(), $extra = array() ) {
 			$old_notes = $this->get_product_notes( $private_or_public, $product_id );
 			$result    = array();
 			$_note_id  = 0;
 			foreach ( $notes as $note_id => $note ) {
 				if ( ! isset( $del[ $note_id ] ) ) {
-					if (
-						! empty( $old_notes[ $note_id ] ) &&
-						addslashes( $old_notes[ $note_id ]['value'] ) === $note
-					) {
+					$old_note = ( $old_notes[ $note_id ] ?? array() );
+					if ( isset( $old_note['value'] ) && $this->is_same_note( $old_note['value'], $note ) ) {
 						// No changes.
-						$result[ $_note_id ] = $old_notes[ $note_id ];
+						$result[ $_note_id ] = $old_note;
 					} else {
 						// New note.
-						$result[ $_note_id ] = $this->generate_note_data( $note );
+						$result[ $_note_id ] = array_merge( $old_note, $this->generate_note_data( $note ) );
+					}
+					if ( ! empty( $extra[ $note_id ] ) ) {
+						$result[ $_note_id ] = array_merge( $result[ $_note_id ], $extra[ $note_id ] );
 					}
 					++$_note_id;
 				}
 			}
-			update_post_meta( $product_id, '_' . alg_wc_pn()->get_id( $private_or_public ), $result );
+			$this->update_notes( $product_id, $private_or_public, $result );
+		}
+
+		/**
+		 * Is same note.
+		 *
+		 * Browsers send line breaks as CRLF.
+		 *
+		 * @version 3.3.0
+		 * @since   3.3.0
+		 *
+		 * @param string $old_note Old note.
+		 * @param string $new_note New note.
+		 *
+		 * @return bool
+		 */
+		public function is_same_note( $old_note, $new_note ) {
+			$new_note = str_replace( "\r\n", "\n", $new_note );
+			return (
+				str_replace( "\r\n", "\n", $old_note ) === $new_note ||
+				str_replace( "\r\n", "\n", $this->sanitize_note( $old_note ) ) === $new_note
+			);
+		}
+
+		/**
+		 * Update notes in the product meta.
+		 *
+		 * @version 3.3.0
+		 * @since   3.3.0
+		 *
+		 * @param int    $product_id        Product ID.
+		 * @param string $private_or_public Private or public.
+		 * @param array  $notes             Notes (unslashed).
+		 */
+		public function update_notes( $product_id, $private_or_public, $notes ) {
+			update_post_meta(
+				$product_id,
+				'_' . alg_wc_pn()->get_id( $private_or_public ),
+				wp_slash( $notes ) // `update_post_meta()` removes one level of slashes.
+			);
 		}
 
 		/**
@@ -189,7 +305,7 @@ if ( ! class_exists( 'Alg_WC_PN_Core' ) ) :
 		public function append_product_note( $note, $private_or_public, $product_id ) {
 			$notes = $this->get_product_notes( $private_or_public, $product_id );
 			array_unshift( $notes, $this->generate_note_data( $note ) );
-			update_post_meta( $product_id, '_' . alg_wc_pn()->get_id( $private_or_public ), $notes );
+			$this->update_notes( $product_id, $private_or_public, $notes );
 		}
 
 		/**
@@ -235,8 +351,20 @@ if ( ! class_exists( 'Alg_WC_PN_Core' ) ) :
 		 * @todo (dev) Polylang
 		 */
 		public function get_product_id( $product = false ) {
-			$product_id = ( $product ? $product->get_id() : get_the_ID() );
+			return $this->get_default_language_id( $product ? $product->get_id() : get_the_ID() );
+		}
 
+		/**
+		 * Get default language product ID.
+		 *
+		 * @version 3.3.0
+		 * @since   3.3.0
+		 *
+		 * @param int $product_id Product ID.
+		 *
+		 * @return int
+		 */
+		public function get_default_language_id( $product_id ) {
 			// WPML.
 			if ( $this->wpml_use_default_language ) {
 				global $sitepress;

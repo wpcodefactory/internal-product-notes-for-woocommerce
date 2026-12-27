@@ -227,7 +227,7 @@ if ( ! class_exists( 'Alg_WC_PN_Settings_Section' ) ) :
 				case 'private':
 					$section_title        = __( 'Private Notes Options', 'product-notes-for-woocommerce' );
 					$option_title         = __( 'Private notes', 'product-notes-for-woocommerce' );
-					$frontend_desc        = '<strong>' . __( 'Private notes on frontend will be visible to admin and shop manager only.', 'product-notes-for-woocommerce' ) . '</strong>';
+					$frontend_desc        = '<strong>' . __( 'Only admins and shop managers see private notes in the store. Customers never see them.', 'product-notes-for-woocommerce' ) . '</strong>';
 					$default_tab_title    = __( 'Private notes', 'product-notes-for-woocommerce' );
 					$default_tab_priority = 100;
 					$default_dokan_title  = __( 'Private Product Note', 'product-notes-for-woocommerce' );
@@ -235,7 +235,7 @@ if ( ! class_exists( 'Alg_WC_PN_Settings_Section' ) ) :
 				case 'public':
 					$section_title        = __( 'Public Notes Options', 'product-notes-for-woocommerce' );
 					$option_title         = __( 'Public notes', 'product-notes-for-woocommerce' );
-					$frontend_desc        = '';
+					$frontend_desc        = __( 'Everybody can read public notes in the store.', 'product-notes-for-woocommerce' );
 					$default_tab_title    = __( 'Notes', 'product-notes-for-woocommerce' );
 					$default_tab_priority = 101;
 					$default_dokan_title  = __( 'Public Product Note', 'product-notes-for-woocommerce' );
@@ -253,7 +253,7 @@ if ( ! class_exists( 'Alg_WC_PN_Settings_Section' ) ) :
 				),
 				array(
 					'title'   => $option_title,
-					'desc'    => '<strong>' . __( 'Enable section', 'product-notes-for-woocommerce' ) . '</strong>',
+					'desc'    => __( 'Enable', 'product-notes-for-woocommerce' ),
 					'id'      => "alg_wc_pn_{$private_or_public}_enabled",
 					'default' => 'yes',
 					'type'    => 'checkbox',
@@ -277,6 +277,16 @@ if ( ! class_exists( 'Alg_WC_PN_Settings_Section' ) ) :
 					'default'  => 'no',
 				),
 				array(
+					'is_pro'   => true,
+					'title'    => __( 'Note per category', 'product-notes-for-woocommerce' ),
+					'desc_tip' => __( 'Write one note for all products of a category or tag.', 'product-notes-for-woocommerce' ) . '<br>' .
+						__( 'The note field is on the category and tag edit pages, under "Products".', 'product-notes-for-woocommerce' ),
+					'desc'     => __( 'Enable', 'product-notes-for-woocommerce' ),
+					'id'       => "alg_wc_pn_{$private_or_public}_category_notes",
+					'type'     => 'checkbox',
+					'default'  => 'no',
+				),
+				array(
 					'type' => 'sectionend',
 					'id'   => "alg_wc_pn_{$private_or_public}_general_options",
 				),
@@ -284,7 +294,7 @@ if ( ! class_exists( 'Alg_WC_PN_Settings_Section' ) ) :
 
 			$frontend_settings = array(
 				array(
-					'title' => __( 'Frontend Options', 'product-notes-for-woocommerce' ),
+					'title' => __( 'Store pages', 'product-notes-for-woocommerce' ),
 					'desc'  => $frontend_desc,
 					'type'  => 'title',
 					'id'    => "alg_wc_pn_{$private_or_public}_frontend_options",
@@ -479,18 +489,7 @@ if ( ! class_exists( 'Alg_WC_PN_Settings_Section' ) ) :
 
 			$backend_settings = array(
 				array(
-					'title' => __( 'Backend Options', 'product-notes-for-woocommerce' ),
-					'desc'  => apply_filters(
-						'alg_wc_pn_settings',
-						sprintf(
-							'<p style="background-color:white;padding:10px;"><strong>' .
-								"You'll need %s plugin version for the disabled options." .
-							'</strong></p>',
-							'<a href="https://wpfactory.com/item/product-notes-for-woocommerce/" target="_blank">' .
-								'Product Notes for WooCommerce Pro' .
-							'</a>'
-						)
-					),
+					'title' => __( 'Admin area, orders and emails', 'product-notes-for-woocommerce' ),
 					'type'  => 'title',
 					'id'    => "alg_wc_pn_{$private_or_public}_backend_options",
 				),
@@ -539,15 +538,16 @@ if ( ! class_exists( 'Alg_WC_PN_Settings_Section' ) ) :
 					'type'     => 'text',
 				),
 				array(
+					'is_pro'            => true,
 					'title'             => __( 'Admin products list column', 'product-notes-for-woocommerce' ),
 					'desc'              => __( 'Enable', 'product-notes-for-woocommerce' ),
 					'desc_tip'          => __( 'Show product notes in admin products list column.', 'product-notes-for-woocommerce' ),
 					'id'                => "alg_wc_pn_{$private_or_public}_products_column",
 					'default'           => 'no',
 					'type'              => 'checkbox',
-					'custom_attributes' => apply_filters( 'alg_wc_pn_settings', array( 'disabled' => 'disabled' ) ),
 				),
 				array(
+					'is_pro'            => true,
 					'title'             => __( 'Admin orders', 'product-notes-for-woocommerce' ),
 					'desc'              => __( 'Enable', 'product-notes-for-woocommerce' ),
 					'desc_tip'          => __( 'Show product notes in admin orders.', 'product-notes-for-woocommerce' ),
@@ -555,9 +555,9 @@ if ( ! class_exists( 'Alg_WC_PN_Settings_Section' ) ) :
 					'default'           => 'no',
 					'type'              => 'checkbox',
 					'checkboxgroup'     => 'start',
-					'custom_attributes' => apply_filters( 'alg_wc_pn_settings', array( 'disabled' => 'disabled' ) ),
 				),
 				array(
+					'is_pro'            => true,
 					'desc'              => __( 'Save in order items meta', 'product-notes-for-woocommerce' ),
 					'desc_tip'          => (
 						__( 'Will save notes in new order items.', 'product-notes-for-woocommerce' ) .
@@ -576,16 +576,15 @@ if ( ! class_exists( 'Alg_WC_PN_Settings_Section' ) ) :
 					'default'           => 'no',
 					'type'              => 'checkbox',
 					'checkboxgroup'     => 'end',
-					'custom_attributes' => apply_filters( 'alg_wc_pn_settings', array( 'disabled' => 'disabled' ) ),
 				),
 				array(
+					'is_pro'            => true,
 					'title'             => __( 'Admin emails', 'product-notes-for-woocommerce' ),
 					'desc'              => __( 'Enable', 'product-notes-for-woocommerce' ),
-					'desc_tip'          => __( 'Show product notes in admin order emails.', 'product-notes-for-woocommerce' ),
+					'desc_tip'          => __( 'Show product notes in the order emails that the store gets, e.g., "New order".', 'product-notes-for-woocommerce' ),
 					'id'                => "alg_wc_pn_{$private_or_public}_admin_emails",
 					'default'           => 'no',
 					'type'              => 'checkbox',
-					'custom_attributes' => apply_filters( 'alg_wc_pn_settings', array( 'disabled' => 'disabled' ) ),
 				),
 			);
 			if ( 'public' === $private_or_public ) {
@@ -593,13 +592,13 @@ if ( ! class_exists( 'Alg_WC_PN_Settings_Section' ) ) :
 					$backend_settings,
 					array(
 						array(
+							'is_pro'            => true,
 							'title'             => __( 'Customer emails', 'product-notes-for-woocommerce' ),
 							'desc'              => __( 'Enable', 'product-notes-for-woocommerce' ),
-							'desc_tip'          => __( 'Show product notes in customer order emails.', 'product-notes-for-woocommerce' ),
+							'desc_tip'          => __( 'Show product notes in the order emails that customers get. The notes are also on the order confirmation page and in "My account".', 'product-notes-for-woocommerce' ),
 							'id'                => 'alg_wc_pn_public_customer_emails',
 							'default'           => 'no',
 							'type'              => 'checkbox',
-							'custom_attributes' => apply_filters( 'alg_wc_pn_settings', array( 'disabled' => 'disabled' ) ),
 						),
 					)
 				);
@@ -608,80 +607,113 @@ if ( ! class_exists( 'Alg_WC_PN_Settings_Section' ) ) :
 				$backend_settings,
 				array(
 					array(
+						'is_pro'            => true,
 						'title'             => __( 'Admin search', 'product-notes-for-woocommerce' ),
 						'desc'              => __( 'Enable', 'product-notes-for-woocommerce' ),
 						'desc_tip'          => __( 'Make product notes searchable by admin.', 'product-notes-for-woocommerce' ),
 						'id'                => "alg_wc_pn_{$private_or_public}_admin_search",
 						'default'           => 'no',
 						'type'              => 'checkbox',
-						'custom_attributes' => apply_filters( 'alg_wc_pn_settings', array( 'disabled' => 'disabled' ) ),
 					),
 					array(
+						'is_pro'            => true,
 						'desc'              => __( 'JSON Search', 'product-notes-for-woocommerce' ),
 						'desc_tip'          => __( 'This will also make products notes searchable in admin JSON, e.g., when searching for "Linked Products".', 'product-notes-for-woocommerce' ) . ' ' .
 							__( '"Admin search" option must be enabled.', 'product-notes-for-woocommerce' ),
 						'id'                => "alg_wc_pn_{$private_or_public}_admin_search_json",
 						'default'           => 'no',
 						'type'              => 'checkbox',
-						'custom_attributes' => apply_filters( 'alg_wc_pn_settings', array( 'disabled' => 'disabled' ) ),
 					),
 					array(
+						'is_pro'            => true,
 						'title'             => __( 'Export', 'product-notes-for-woocommerce' ),
 						'desc'              => __( 'Enable', 'product-notes-for-woocommerce' ),
 						'desc_tip'          => __( 'Make product notes exportable in "Products > Export".', 'product-notes-for-woocommerce' ),
 						'id'                => "alg_wc_pn_{$private_or_public}_export",
 						'default'           => 'no',
 						'type'              => 'checkbox',
-						'custom_attributes' => apply_filters( 'alg_wc_pn_settings', array( 'disabled' => 'disabled' ) ),
 					),
 					array(
+						'is_pro'            => true,
 						'title'             => __( 'Import', 'product-notes-for-woocommerce' ),
 						'desc'              => __( 'Enable', 'product-notes-for-woocommerce' ),
 						'desc_tip'          => __( 'Make product notes importable in "Products > Import".', 'product-notes-for-woocommerce' ),
 						'id'                => "alg_wc_pn_{$private_or_public}_import",
 						'default'           => 'no',
 						'type'              => 'checkbox',
-						'custom_attributes' => apply_filters( 'alg_wc_pn_settings', array( 'disabled' => 'disabled' ) ),
 					),
 					array(
+						'is_pro'   => true,
+						'title'    => __( 'Import and export format', 'product-notes-for-woocommerce' ),
+						'desc'     => __( 'Keep notes separate', 'product-notes-for-woocommerce' ),
+						'desc_tip' => __( 'Each note, with its label, starts under a line with three dashes in the same CSV cell. Without this option, all notes of a product become one note after an import.', 'product-notes-for-woocommerce' ),
+						'id'       => "alg_wc_pn_{$private_or_public}_export_separate",
+						'default'  => get_option( 'alg_wc_pn_new_install', 'no' ),
+						'type'     => 'checkbox',
+					),
+					array(
+						'is_pro'            => true,
 						'title'             => __( 'Quick edit', 'product-notes-for-woocommerce' ),
 						'desc'              => __( 'Enable', 'product-notes-for-woocommerce' ),
 						'desc_tip'          => __( 'Make product notes editable in "Quick Edit".', 'product-notes-for-woocommerce' ),
 						'id'                => "alg_wc_pn_{$private_or_public}_quick_edit",
 						'default'           => 'no',
 						'type'              => 'checkbox',
-						'custom_attributes' => apply_filters( 'alg_wc_pn_settings', array( 'disabled' => 'disabled' ) ),
 					),
 					array(
+						'is_pro'            => true,
 						'title'             => __( 'Bulk edit', 'product-notes-for-woocommerce' ),
 						'desc'              => __( 'Enable', 'product-notes-for-woocommerce' ),
 						'desc_tip'          => __( 'Make product notes editable in "Bulk Actions > Edit".', 'product-notes-for-woocommerce' ),
 						'id'                => "alg_wc_pn_{$private_or_public}_bulk_edit",
 						'default'           => 'no',
 						'type'              => 'checkbox',
-						'custom_attributes' => apply_filters( 'alg_wc_pn_settings', array( 'disabled' => 'disabled' ) ),
 					),
 					array(
 						'type' => 'sectionend',
 						'id'   => "alg_wc_pn_{$private_or_public}_backend_options",
 					),
 					array(
-						'title' => __( 'Compatibility Options', 'product-notes-for-woocommerce' ),
-						'desc'  => apply_filters(
-							'alg_wc_pn_settings',
-							sprintf(
-								'<p style="background-color:white;padding:10px;"><strong>' .
-									"You'll need %s plugin version to use this section." .
-								'</strong></p>',
-								'<a href="https://wpfactory.com/item/product-notes-for-woocommerce/" target="_blank">' .
-									'Product Notes for WooCommerce Pro' .
-								'</a>'
-							)
-						),
+						'title' => __( 'PDF documents and other plugins', 'product-notes-for-woocommerce' ),
 						'type'  => 'title',
 						'id'    => "alg_wc_pn_{$private_or_public}_compatibility_options",
 					),
 					array(
+						'is_pro'   => true,
+						'title'    => __( 'PDF Invoices by WPFactory', 'product-notes-for-woocommerce' ),
+						'desc'     => __( 'Enable', 'product-notes-for-woocommerce' ),
+						'desc_tip' => sprintf(
+							/* translators: 1: plugin link, 2: shortcode */
+							__( 'Show product notes under the product names in documents from the %1$s plugin. In a custom template, use %2$s.', 'product-notes-for-woocommerce' ),
+							'<a target="_blank" href="https://wpfactory.com/item/pdf-invoicing-for-woocommerce/">' .
+								__( 'PDF Invoices', 'product-notes-for-woocommerce' ) .
+							'</a>',
+							'<code>[alg_wc_pn_item_notes private_or_public="' . $private_or_public . '"]</code>'
+						),
+						'id'       => "alg_wc_pn_{$private_or_public}_wpf_pdf",
+						'default'  => 'no',
+						'type'     => 'checkbox',
+					),
+					array(
+						'is_pro'  => true,
+						'desc'    => (
+							'private' === $private_or_public ?
+							__( 'Documents. Customers get their invoice, so keep private notes on the packing slip.', 'product-notes-for-woocommerce' ) :
+							__( 'Documents', 'product-notes-for-woocommerce' )
+						),
+						'id'      => "alg_wc_pn_{$private_or_public}_wpf_pdf_types",
+						'default' => alg_wc_pn_get_default_pdf_types( $private_or_public ),
+						'type'    => 'multiselect',
+						'class'   => 'chosen_select',
+						'options' => array(
+							'packing_slip' => __( 'Packing slip', 'product-notes-for-woocommerce' ),
+							'invoice'      => __( 'Invoice', 'product-notes-for-woocommerce' ),
+							'proforma'     => __( 'Proforma invoice', 'product-notes-for-woocommerce' ),
+							'custom'       => __( 'Custom documents', 'product-notes-for-woocommerce' ),
+						),
+					),
+					array(
+						'is_pro'            => true,
 						'title'             => __( 'WooCommerce PDF Invoices & Packing Slips', 'product-notes-for-woocommerce' ),
 						'desc'              => __( 'Enable', 'product-notes-for-woocommerce' ),
 						'desc_tip'          => sprintf(
@@ -694,9 +726,9 @@ if ( ! class_exists( 'Alg_WC_PN_Settings_Section' ) ) :
 						'id'                => "alg_wc_pn_{$private_or_public}_wpo_wcpdf",
 						'default'           => 'no',
 						'type'              => 'checkbox',
-						'custom_attributes' => apply_filters( 'alg_wc_pn_settings', array( 'disabled' => 'disabled' ) ),
 					),
 					array(
+						'is_pro'            => true,
 						'desc'              => (
 							sprintf(
 								/* translators: %s: example template types */
@@ -709,9 +741,9 @@ if ( ! class_exists( 'Alg_WC_PN_Settings_Section' ) ) :
 						'id'                => "alg_wc_pn_{$private_or_public}_wpo_wcpdf_template_type",
 						'default'           => '',
 						'type'              => 'text',
-						'custom_attributes' => apply_filters( 'alg_wc_pn_settings', array( 'disabled' => 'disabled' ) ),
 					),
 					array(
+						'is_pro'            => true,
 						'title'             => __( 'Product/Review CSV Import Export', 'product-notes-for-woocommerce' ),
 						'desc'              => __( 'Enable', 'product-notes-for-woocommerce' ),
 						'desc_tip'          => sprintf(
@@ -725,9 +757,9 @@ if ( ! class_exists( 'Alg_WC_PN_Settings_Section' ) ) :
 						'id'                => "alg_wc_pn_{$private_or_public}_webtoffee_import",
 						'default'           => 'no',
 						'type'              => 'checkbox',
-						'custom_attributes' => apply_filters( 'alg_wc_pn_settings', array( 'disabled' => 'disabled' ) ),
 					),
 					array(
+						'is_pro'            => true,
 						'title'             => __( 'Dokan', 'product-notes-for-woocommerce' ),
 						'desc'              => __( 'Enable', 'product-notes-for-woocommerce' ),
 						'desc_tip'          => sprintf(
@@ -740,30 +772,30 @@ if ( ! class_exists( 'Alg_WC_PN_Settings_Section' ) ) :
 						'id'                => "alg_wc_pn_{$private_or_public}_dokan",
 						'default'           => 'no',
 						'type'              => 'checkbox',
-						'custom_attributes' => apply_filters( 'alg_wc_pn_settings', array( 'disabled' => 'disabled' ) ),
 					),
 					array(
+						'is_pro'            => true,
 						'desc'              => __( 'Title', 'product-notes-for-woocommerce' ),
 						'id'                => "alg_wc_pn_{$private_or_public}_dokan_options[title]",
 						'default'           => $default_dokan_title,
 						'type'              => 'text',
 						'css'               => 'width:100%;',
-						'custom_attributes' => apply_filters( 'alg_wc_pn_settings', array( 'disabled' => 'disabled' ) ),
 					),
 					array(
+						'is_pro'            => true,
 						'desc'              => __( 'Textarea placeholder', 'product-notes-for-woocommerce' ),
 						'id'                => "alg_wc_pn_{$private_or_public}_dokan_options[textarea_placeholder]",
 						'default'           => __( 'Enter some product notes...', 'product-notes-for-woocommerce' ),
 						'type'              => 'text',
 						'css'               => 'width:100%;',
-						'custom_attributes' => apply_filters( 'alg_wc_pn_settings', array( 'disabled' => 'disabled' ) ),
 					),
 					array(
+						'is_pro'            => true,
 						'desc'              => __( 'Textarea rows', 'product-notes-for-woocommerce' ),
 						'id'                => "alg_wc_pn_{$private_or_public}_dokan_options[textarea_rows]",
 						'default'           => 3,
 						'type'              => 'number',
-						'custom_attributes' => array_merge( array( 'min' => 1 ), apply_filters( 'alg_wc_pn_settings', array( 'disabled' => 'disabled' ), 'array' ) ),
+						'custom_attributes' => array( 'min' => 1 ),
 					),
 					array(
 						'type' => 'sectionend',
@@ -776,18 +808,7 @@ if ( ! class_exists( 'Alg_WC_PN_Settings_Section' ) ) :
 				array(
 					'title' => __( 'Tools', 'product-notes-for-woocommerce' ),
 					'desc'  => __( 'Check the box and save changes to run the tool.', 'product-notes-for-woocommerce' ) . ' ' .
-					__( 'Please note that there is no undo for these tools.', 'product-notes-for-woocommerce' ) .
-					apply_filters(
-						'alg_wc_pn_settings',
-						sprintf(
-							'<p style="background-color:white;padding:10px;"><strong>' .
-								"You'll need %s plugin version for the disabled options." .
-							'</strong></p>',
-							'<a href="https://wpfactory.com/item/product-notes-for-woocommerce/" target="_blank">' .
-								'Product Notes for WooCommerce Pro' .
-							'</a>'
-						)
-					),
+					__( 'Please note that there is no undo for these tools.', 'product-notes-for-woocommerce' ),
 					'type'  => 'title',
 					'id'    => "alg_wc_pn_{$private_or_public}_tools",
 				),
@@ -800,23 +821,23 @@ if ( ! class_exists( 'Alg_WC_PN_Settings_Section' ) ) :
 					'type'     => 'checkbox',
 				),
 				array(
+					'is_pro'            => true,
 					'title'             => __( 'Orders', 'product-notes-for-woocommerce' ),
 					'desc'              => '<strong>' . __( 'Add', 'product-notes-for-woocommerce' ) . '</strong>',
-					'desc_tip'          => __( 'Adds product notes to all orders items meta.', 'product-notes-for-woocommerce' ),
+					'desc_tip'          => __( 'Adds the current product notes to all old orders. Notes that are already in an order are kept.', 'product-notes-for-woocommerce' ),
 					'id'                => "alg_wc_pn_{$private_or_public}_tool_add_order",
 					'default'           => 'no',
 					'type'              => 'checkbox',
 					'checkboxgroup'     => 'start',
-					'custom_attributes' => apply_filters( 'alg_wc_pn_settings', array( 'disabled' => 'disabled' ) ),
 				),
 				array(
+					'is_pro'            => true,
 					'desc'              => '<strong>' . __( 'Delete', 'product-notes-for-woocommerce' ) . '</strong>',
-					'desc_tip'          => __( 'Deletes all products notes from all orders items meta.', 'product-notes-for-woocommerce' ),
+					'desc_tip'          => __( 'Deletes the product notes from all orders.', 'product-notes-for-woocommerce' ),
 					'id'                => "alg_wc_pn_{$private_or_public}_tool_delete_all_order",
 					'default'           => 'no',
 					'type'              => 'checkbox',
 					'checkboxgroup'     => 'end',
-					'custom_attributes' => apply_filters( 'alg_wc_pn_settings', array( 'disabled' => 'disabled' ) ),
 				),
 				array(
 					'type' => 'sectionend',
@@ -824,7 +845,17 @@ if ( ! class_exists( 'Alg_WC_PN_Settings_Section' ) ) :
 				),
 			);
 
-			return array_merge( $general_settings, $frontend_settings, $backend_settings, $tools );
+			// Options of the Pro version.
+			$settings = array_merge( $general_settings, $frontend_settings, $backend_settings, $tools );
+			foreach ( $settings as &$field ) {
+				if ( ! empty( $field['is_pro'] ) ) {
+					list( $field ) = Alg_WC_PN_Settings::mark_pro_fields( array( $field ) );
+				}
+				unset( $field['is_pro'] );
+			}
+			unset( $field );
+
+			return $settings;
 		}
 	}
 
