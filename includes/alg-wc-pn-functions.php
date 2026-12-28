@@ -162,13 +162,30 @@ if ( ! function_exists( 'alg_wc_pn_can_read_private_notes' ) ) {
 	}
 }
 
+if ( ! function_exists( 'alg_wc_pn_can_read_public_notes' ) ) {
+	/**
+	 * Can the current user read public notes in the store: all visitors, or logged-in users only.
+	 *
+	 * @version 3.3.1
+	 * @since   3.3.1
+	 *
+	 * @return bool
+	 */
+	function alg_wc_pn_can_read_public_notes() {
+		if ( 'no' === get_option( 'alg_wc_pn_public_logged_in_user_only', 'no' ) ) {
+			return true;
+		}
+		return (bool) apply_filters( 'alg_wc_pn_do_display', is_user_logged_in(), 'public' );
+	}
+}
+
 if ( ! function_exists( 'alg_wc_product_notes_shortcode' ) ) {
 	/**
 	 * Product notes shortcode.
 	 *
-	 * Private notes are for admins and shop managers only.
+	 * Private notes are for admins and shop managers only. Public notes follow the "Logged users only" option.
 	 *
-	 * @version 3.3.0
+	 * @version 3.3.1
 	 * @since   1.1.3
 	 *
 	 * @param array $atts Shortcode attributes.
@@ -191,7 +208,7 @@ if ( ! function_exists( 'alg_wc_product_notes_shortcode' ) ) {
 			'alg_wc_product_notes_shortcode'
 		);
 
-		if ( 'private' === $atts['private_or_public'] && ! alg_wc_pn_can_read_private_notes() ) {
+		if ( ! ( 'private' === $atts['private_or_public'] ? alg_wc_pn_can_read_private_notes() : alg_wc_pn_can_read_public_notes() ) ) {
 			return '';
 		}
 

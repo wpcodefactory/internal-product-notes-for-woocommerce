@@ -152,7 +152,7 @@ if ( ! class_exists( 'Alg_WC_PN_Formatter' ) ) :
 		/**
 		 * Get args.
 		 *
-		 * @version 2.7.0
+		 * @version 3.3.1
 		 * @since   2.7.0
 		 *
 		 * @param string $private_or_public Private or public.
@@ -174,6 +174,7 @@ if ( ! class_exists( 'Alg_WC_PN_Formatter' ) ) :
 
 			return array(
 				'notes_type'     => $private_or_public,
+				'type'           => $type,
 				'do_shortcode'   => filter_var( $options['do_shortcode'], FILTER_VALIDATE_BOOLEAN ),
 				'do_esc_html'    => ( ! $is_html && filter_var( $options['do_esc_html'], FILTER_VALIDATE_BOOLEAN ) ),
 				'do_wpautop'     => filter_var( $options['do_wpautop'], FILTER_VALIDATE_BOOLEAN ),

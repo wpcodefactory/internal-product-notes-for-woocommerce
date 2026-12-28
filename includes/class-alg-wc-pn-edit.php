@@ -141,7 +141,7 @@ if ( ! class_exists( 'Alg_WC_PN_Edit' ) ) :
 		/**
 		 * Save notes variation.
 		 *
-		 * @version 2.5.0
+		 * @version 3.3.1
 		 * @since   2.5.0
 		 *
 		 * @param int $variation_id Variation ID.
@@ -156,11 +156,22 @@ if ( ! class_exists( 'Alg_WC_PN_Edit' ) ) :
 							array( alg_wc_pn()->core, 'sanitize_note' ),
 							wp_unslash( $_POST[ 'variable' . $key ][ $i ] ) // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
 						);
+						$del   = array();
+
+						// The form has one field per variation: keep the other notes, e.g., from an import.
+						$other = array_diff_key( alg_wc_pn()->core->get_product_notes( $private_or_public, $variation_id ), $notes );
+						foreach ( $other as $note_id => $note ) {
+							$notes[ $note_id ] = (string) ( $note['value'] ?? '' );
+						}
+						if ( ! empty( $other ) && '' === ( $notes[0] ?? null ) ) {
+							$del[0] = 'on'; // The next note takes its place in the form.
+						}
+
 						alg_wc_pn()->core->set_product_notes(
 							$notes,
 							$private_or_public,
 							$variation_id,
-							array(),
+							$del,
 							$this->get_posted_note_extra( $private_or_public, ( wp_unslash( $_POST[ 'variable' . $key . '_extra' ][ $i ] ?? array() ) ) ) // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
 						);
 					}
