@@ -2,9 +2,9 @@
 Contributors: wpcodefactory, anbinder, karzin, omardabbas
 Tags: woocommerce, product notes, private notes, product tab, order notes
 Requires at least: 4.8
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.0
-Stable tag: 3.2.3
+Stable tag: 3.3.0
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -73,6 +73,24 @@ New display options stay off in stores that already use the plugin. To show note
 Yes: `[alg_wc_product_notes private_or_public="public"]`. Add `product_id="123"` to show the notes of another product.
 
 == Changelog ==
+
+= 3.3.0 - 28/12/2026 =
+* New - "Improved display" option added ("Advanced"): shows notes in the cart and checkout blocks, shows the note of the variable product together with the note of the variation, and keeps the formatting of the visual editor. Off for current stores, on for new installs.
+* New - Pro: Labels with a color for private notes, e.g., Supplier, Shelf, Packing, Fragile, or your own.
+* New - Pro: Notes on packing slips and invoices of the "PDF Invoices" plugin by WPFactory, variations included.
+* New - Pro: One note for a whole category or tag.
+* New - Pro: Packing check. Staff tick the notes of an order before they can complete it. Off by default.
+* New - Pro: Import and export can keep each note separate, with its label.
+* Improved - New settings page design, with clearer texts.
+* Improved - The delete tools ask before they delete.
+* Improved - Pro: The tool that adds notes to old orders works in parts, so it does not time out in large stores.
+* Fix - Security - The `[alg_wc_product_notes]` shortcode shows private notes to admins and shop managers only.
+* Fix - Pro: Notes are now saved in orders from the checkout block.
+* Fix - Pro: Export and import keep line breaks and quotes.
+* Fix - Pro: An edit in the "Dokan" vendor form keeps the other notes of the product.
+* Tested up to: 7.2.
+* Dev - WPFactory Cross-Selling - Library updated (to v1.2.4).
+* Dev - WPFactory Key Manager - Library updated (to v1.1.3).
 
 = 3.2.3 - 23/11/2026 =
 * WC tested up to: 11.3.
@@ -328,6 +346,9 @@ Yes: `[alg_wc_product_notes private_or_public="public"]`. Add `product_id="123"`
 * Initial Release.
 
 == Upgrade Notice ==
+
+= 3.3.0 =
+Security: the shortcode now shows private notes to admins and shop managers only.
 
 = 1.0.0 =
 This is the first release of the plugin.

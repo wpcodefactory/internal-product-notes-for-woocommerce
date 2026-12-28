@@ -2,14 +2,14 @@
 # This file is distributed under the GNU General Public License v3.0.
 msgid ""
 msgstr ""
-"Project-Id-Version: Product Notes Tab & Private Admin Notes for WooCommerce 3.2.3\n"
+"Project-Id-Version: Product Notes Tab & Private Admin Notes for WooCommerce 3.3.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/product-notes-for-woocommerce\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-27T21:47:14+00:00\n"
+"POT-Creation-Date: 2026-12-28T06:10:37+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: product-notes-for-woocommerce\n"
@@ -58,6 +58,7 @@ msgstr ""
 #: includes/class-alg-wc-pn-core.php:86
 #: includes/class-alg-wc-pn-display-frontend.php:195
 #: includes/class-alg-wc-pn-edit.php:70
+#: includes/pro/class-alg-wc-pn-display-backend.php:223
 msgid "Private note"
 msgid_plural "Private notes"
 msgstr[0] ""
@@ -71,6 +72,7 @@ msgstr[1] ""
 
 #: includes/class-alg-wc-pn-display-frontend.php:196
 #: includes/class-alg-wc-pn-edit.php:71
+#: includes/pro/class-alg-wc-pn-display-backend.php:225
 msgid "Note"
 msgstr ""
 
@@ -147,6 +149,133 @@ msgstr ""
 #: includes/class-alg-wc-pn.php:247
 #: includes/settings/class-alg-wc-pn-settings.php:41
 msgid "Product Notes"
+msgstr ""
+
+#: includes/pro/class-alg-wc-pn-category-notes.php:108
+msgid "Private product note"
+msgstr ""
+
+#: includes/pro/class-alg-wc-pn-category-notes.php:109
+msgid "Public product note"
+msgstr ""
+
+#: includes/pro/class-alg-wc-pn-category-notes.php:145
+msgid "Staff see this note with every product here, also with products in the subcategories."
+msgstr ""
+
+#: includes/pro/class-alg-wc-pn-category-notes.php:146
+msgid "Customers see this note with every product here, also with products in the subcategories."
+msgstr ""
+
+#: includes/pro/class-alg-wc-pn-compatibility.php:223
+#: includes/settings/class-alg-wc-pn-settings-section.php:233
+msgid "Private Product Note"
+msgstr ""
+
+#: includes/pro/class-alg-wc-pn-compatibility.php:224
+#: includes/settings/class-alg-wc-pn-settings-section.php:241
+msgid "Public Product Note"
+msgstr ""
+
+#: includes/pro/class-alg-wc-pn-compatibility.php:227
+#: includes/settings/class-alg-wc-pn-settings-section.php:788
+msgid "Enter some product notes..."
+msgstr ""
+
+#. translators: %d: number of orders processed
+#: includes/pro/class-alg-wc-pn-display-backend.php:136
+#, php-format
+msgid "%d order processed."
+msgid_plural "%d orders processed."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of products that got their notes
+#: includes/pro/class-alg-wc-pn-display-backend.php:142
+#, php-format
+msgid "Notes added to %d product."
+msgid_plural "Notes added to %d products."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/pro/class-alg-wc-pn-display-backend.php:147
+msgid "There are more orders: run the tool again to continue."
+msgstr ""
+
+#. translators: %d: number of notes deleted
+#: includes/pro/class-alg-wc-pn-display-backend.php:189
+#, php-format
+msgid "%d note deleted."
+msgid_plural "%d notes deleted."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/pro/class-alg-wc-pn-labels.php:136
+msgid "Label"
+msgstr ""
+
+#: includes/pro/class-alg-wc-pn-labels.php:137
+msgid "No label"
+msgstr ""
+
+#: includes/pro/class-alg-wc-pn-packing-check.php:184
+msgid "The order status was not changed. First read the product notes in the \"Packing check\" box, tick them, and update the order."
+msgstr ""
+
+#: includes/pro/class-alg-wc-pn-packing-check.php:206
+#: includes/settings/class-alg-wc-pn-settings-labels.php:96
+#: includes/settings/class-alg-wc-pn-settings-labels.php:103
+msgid "Packing check"
+msgstr ""
+
+#: includes/pro/class-alg-wc-pn-packing-check.php:242
+msgid "I read this"
+msgstr ""
+
+#. translators: 1: user name, 2: date and time
+#: includes/pro/class-alg-wc-pn-packing-check.php:249
+#, php-format
+msgid "Ticked by %1$s on %2$s"
+msgstr ""
+
+#: includes/pro/class-alg-wc-pn-packing-check.php:250
+msgid "a deleted user"
+msgstr ""
+
+#: includes/pro/class-alg-wc-pn-packing-check.php:255
+msgid "The note was changed. Please read it again."
+msgstr ""
+
+#. translators: %s: order status, e.g., Completed
+#: includes/pro/class-alg-wc-pn-packing-check.php:263
+#, php-format
+msgid "Tick all notes before you change the order to: %s."
+msgstr ""
+
+#. translators: %s: list of orders
+#: includes/pro/class-alg-wc-pn-packing-check.php:413
+#, php-format
+msgid "Order: %s"
+msgid_plural "Orders: %s"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/pro/class-alg-wc-pn-quick-bulk-edit.php:82
+msgid "Add a private note"
+msgstr ""
+
+#: includes/pro/class-alg-wc-pn-quick-bulk-edit.php:83
+msgid "Add a public note"
+msgstr ""
+
+#: includes/pro/class-alg-wc-pn-quick-bulk-edit.php:89
+msgid "- No change -"
+msgstr ""
+
+#. translators: %s: product notes
+#: includes/pro/class-alg-wc-pn-search.php:196
+#, php-format
+msgid "note(s): %s"
 msgstr ""
 
 #: includes/settings/class-alg-wc-pn-settings-advanced.php:53
@@ -336,11 +465,6 @@ msgstr ""
 msgid "If you remove a label, its notes stay, without a label."
 msgstr ""
 
-#: includes/settings/class-alg-wc-pn-settings-labels.php:96
-#: includes/settings/class-alg-wc-pn-settings-labels.php:103
-msgid "Packing check"
-msgstr ""
-
 #: includes/settings/class-alg-wc-pn-settings-labels.php:97
 msgid "Staff tick the private notes on the order page before they can change the order status."
 msgstr ""
@@ -512,10 +636,6 @@ msgstr ""
 msgid "Only admins and shop managers see private notes in the store. Customers never see them."
 msgstr ""
 
-#: includes/settings/class-alg-wc-pn-settings-section.php:233
-msgid "Private Product Note"
-msgstr ""
-
 #: includes/settings/class-alg-wc-pn-settings-section.php:236
 msgid "Public Notes Options"
 msgstr ""
@@ -527,10 +647,6 @@ msgstr ""
 
 #: includes/settings/class-alg-wc-pn-settings-section.php:238
 msgid "Everybody can read public notes in the store."
-msgstr ""
-
-#: includes/settings/class-alg-wc-pn-settings-section.php:241
-msgid "Public Product Note"
 msgstr ""
 
 #: includes/settings/class-alg-wc-pn-settings-section.php:266
@@ -880,10 +996,6 @@ msgstr ""
 
 #: includes/settings/class-alg-wc-pn-settings-section.php:786
 msgid "Textarea placeholder"
-msgstr ""
-
-#: includes/settings/class-alg-wc-pn-settings-section.php:788
-msgid "Enter some product notes..."
 msgstr ""
 
 #: includes/settings/class-alg-wc-pn-settings-section.php:794
