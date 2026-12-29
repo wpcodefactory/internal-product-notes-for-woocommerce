@@ -4,7 +4,7 @@ Tags: woocommerce, product notes, private notes, product tab, order notes
 Requires at least: 4.8
 Tested up to: 7.2
 Requires PHP: 7.0
-Stable tag: 3.3.0
+Stable tag: 3.3.1
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -73,6 +73,11 @@ New display options stay off in stores that already use the plugin. To show note
 Yes: `[alg_wc_product_notes private_or_public="public"]`. Add `product_id="123"` to show the notes of another product.
 
 == Changelog ==
+
+= 3.3.1 - 29/12/2026 =
+* Fix - The `[alg_wc_product_notes]` shortcode follows the "Logged users only" option of public notes.
+* Fix - Saving a variation keeps all its notes, e.g., notes from an import. If you empty the field, the next note takes its place.
+* Fix - Pro: The export writes no HTML for a note that starts with a label name.
 
 = 3.3.0 - 28/12/2026 =
 * New - "Improved display" option added ("Advanced"): shows notes in the cart and checkout blocks, shows the note of the variable product together with the note of the variation, and keeps the formatting of the visual editor. Off for current stores, on for new installs.

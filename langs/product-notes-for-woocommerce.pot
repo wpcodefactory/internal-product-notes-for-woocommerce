@@ -2,14 +2,14 @@
 # This file is distributed under the GNU General Public License v3.0.
 msgid ""
 msgstr ""
-"Project-Id-Version: Product Notes Tab & Private Admin Notes for WooCommerce 3.3.0\n"
+"Project-Id-Version: Product Notes Tab & Private Admin Notes for WooCommerce 3.3.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/product-notes-for-woocommerce\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-28T06:10:37+00:00\n"
+"POT-Creation-Date: 2026-12-29T17:37:09+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: product-notes-for-woocommerce\n"
@@ -77,7 +77,7 @@ msgid "Note"
 msgstr ""
 
 #: includes/class-alg-wc-pn-display-frontend.php:505
-#: includes/class-alg-wc-pn-edit.php:424
+#: includes/class-alg-wc-pn-edit.php:435
 #: includes/settings/class-alg-wc-pn-settings-section.php:229
 #: includes/settings/class-alg-wc-pn-settings-section.php:231
 #: includes/settings/class-alg-wc-pn-settings.php:52
@@ -85,7 +85,7 @@ msgid "Private notes"
 msgstr ""
 
 #: includes/class-alg-wc-pn-display-frontend.php:506
-#: includes/class-alg-wc-pn-edit.php:425
+#: includes/class-alg-wc-pn-edit.php:436
 #: includes/settings/class-alg-wc-pn-settings-section.php:239
 msgid "Notes"
 msgstr ""
@@ -96,36 +96,36 @@ msgstr ""
 msgid "Last modified by %1$s on %2$s."
 msgstr ""
 
-#: includes/class-alg-wc-pn-edit.php:238
-#: includes/class-alg-wc-pn-edit.php:372
+#: includes/class-alg-wc-pn-edit.php:249
+#: includes/class-alg-wc-pn-edit.php:383
 #: includes/settings/class-alg-wc-pn-settings-section.php:817
 #: includes/settings/class-alg-wc-pn-settings-section.php:835
 msgid "Delete"
 msgstr ""
 
-#: includes/class-alg-wc-pn-edit.php:374
+#: includes/class-alg-wc-pn-edit.php:385
 msgid "Check the box and \"Update\" product to delete."
 msgstr ""
 
 #. Translators: %1$s: Author name, %2$s: Formatted time.
-#: includes/class-alg-wc-pn-edit.php:381
+#: includes/class-alg-wc-pn-edit.php:392
 #, php-format
 msgid "last modified by %1$s on %2$s"
 msgstr ""
 
-#: includes/class-alg-wc-pn-edit.php:392
+#: includes/class-alg-wc-pn-edit.php:403
 msgid "Only your staff can read these notes."
 msgstr ""
 
-#: includes/class-alg-wc-pn-edit.php:393
+#: includes/class-alg-wc-pn-edit.php:404
 msgid "Your customers can read these notes."
 msgstr ""
 
-#: includes/class-alg-wc-pn-edit.php:404
+#: includes/class-alg-wc-pn-edit.php:415
 msgid "Add new note"
 msgstr ""
 
-#: includes/class-alg-wc-pn-edit.php:434
+#: includes/class-alg-wc-pn-edit.php:445
 msgid "Tab title:"
 msgstr ""
 
